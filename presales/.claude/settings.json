@@ -1,0 +1,14 @@
+{
+  "enabledPlugins": {
+    "drawio@365-skills": true,
+    "infracost@infracost": true
+  },
+  "extraKnownMarketplaces": {
+    "365-skills": {
+      "source": {
+        "source": "github",
+        "repo": "Agents365-ai/365-skills"
+      }
+    }
+  }
+}

@@ -1,0 +1,414 @@
+meta:
+  deal: "Defavico Travel — website & tour admin, phase 1"
+  date: "2026-12-05"
+  stack: "Next.js (App Router, next-intl) + Strapi v5 Community + PostgreSQL + Cloudflare R2 + Brevo, one EU VPS (tech-stack.md option A)"
+  confidence: "REDUCED — Phase-2 steps 02/05 not run; no historical calibration; Q-1..Q-15 answered 2026-12-06 (tech lead)"
+  currency: VND
+  status: DRAFT
+  basis: "Scope = requirements.md FR-1..52 / NFR-1..11 with A-1..A-8; one freelance Tech Lead, heavy AI-agent coding; admin on Strapi (no pixel-match), 20 VI items migrated; EN/FR by AI translation included but not charged; prices in VND; epic hours set by the tech lead on 2026-12-06 (total 300 h), tasks scaled within each epic"
+schedule:
+  working_days_per_week: 5
+  hours_per_day: 4
+contingency: {buffer: 0.20, source: "CLAUDE.md"}
+range:
+  low: 0.85
+  high: 1.35
+  basis: "High widened for: customer acceptance of the Strapi admin (R-1/Q-4), trilingual content handling (Q-2/Q-3), migration volume (Q-1), Strapi custom admin work (export, dashboard, preview) on a first project"
+ai:
+  basis: "Hours assume the Tech Lead drives AI coding agents (Claude Code) for UI pages, Strapi schemas, import scripts, tests and docs, then reviews and fixes. Biggest gains on boilerplate pages and CRUD config; little on customer meetings, UAT, deployment and content checks. Uncalibrated: no past project measured."
+roles:
+  - {key: tech_lead, label: "Tech Lead (freelance)", type: build, hourly_rate: 350000, heads: 1, basis: "Tech lead rate 350,000 VND/h (set 2026-12-06); architecture, build, QA and PM by one person"}
+phases:
+  - {id: P0, name: "P0 Kickoff & foundations", note: "Scope sign-off, repo, design system, i18n base"}
+  - {id: P1, name: "P1 CMS & content model", note: "Strapi, content types, roles, media, email"}
+  - {id: P2, name: "P2 Public site & lead capture", note: "All customer-facing pages, request form, emails"}
+  - {id: P3, name: "P3 Admin CRM", note: "Lead handling, export, dashboard, previews"}
+  - {id: P4, name: "P4 SEO & content migration", note: "SEO, redirects, 20 items loaded"}
+  - {id: P5, name: "P5 QA, launch & handover", note: "Tests, security, prod, UAT, go-live, training"}
+epics:
+  - {id: "1", title: "Alignment & foundations", phase: P0}
+  - {id: "2", title: "CMS & content model", phase: P1}
+  - {id: "3", title: "Public pages", phase: P2}
+  - {id: "4", title: "Lead capture & emails", phase: P2}
+  - {id: "5", title: "Admin CRM customisation", phase: P3}
+  - {id: "6", title: "SEO & redirects", phase: P4}
+  - {id: "7", title: "Content migration", phase: P4}
+  - {id: "8", title: "Quality & security", phase: P5}
+  - {id: "9", title: "Launch & handover", phase: P5}
+  - {id: "10", title: "Project coordination", phase: P5}
+stories:
+  - id: "1.1"
+    epic: "1"
+    title: "Kickoff & scope sign-off"
+    role: tech_lead
+    tasks:
+      - {id: kickoff, name: "Kickoff meeting, walk the design doc", hours: 1.5, basis: "One 2h session"}
+      - {id: answers, name: "Process Q-1..Q-15 answers, update scope", hours: 2.5, basis: "Answers change FR/assumptions"}
+      - {id: checklist, name: "Content checklist & hand-over dates", hours: 1.5, basis: "List of copy/photos/prices/logos per page"}
+    basis: "Short alignment; customer already has a detailed design doc"
+    deliverable: "Signed scope, content checklist"
+  - id: "1.2"
+    epic: "1"
+    title: "Repo, dev environment & CI"
+    role: tech_lead
+    deps: ["1.1"]
+    tasks:
+      - {id: repo, name: "Monorepo (web/, cms/), docker compose dev", hours: 3, basis: "Postgres + Mailpit + MinIO locally; scaffold with AI"}
+      - {id: ci, name: "CI: lint, typecheck, tests, build", hours: 2.5, basis: "GitHub Actions template"}
+      - {id: docs, name: "CLAUDE.md conventions, README", hours: 1, basis: "Rails for AI agents"}
+    basis: "Standard scaffold"
+    deliverable: "Running local stack, green CI"
+  - id: "1.3"
+    epic: "1"
+    title: "Design system & layout"
+    role: tech_lead
+    deps: ["1.2"]
+    tasks:
+      - {id: tokens, name: "Tokens from mockups: colour, type, spacing", hours: 3, basis: "Extract from PDF mockups"}
+      - {id: shell, name: "Header/nav (tour mega-menu), footer, mobile menu", hours: 7, basis: "D p.3, p.13"}
+      - {id: comps, name: "Shared components: cards, tags, breadcrumbs, buttons", hours: 3, basis: "shadcn base, restyled"}
+    basis: "Visual fidelity to D customer mockups"
+    deliverable: "Layout + component kit"
+  - id: "1.4"
+    epic: "1"
+    title: "i18n foundation (vi/en/fr)"
+    role: tech_lead
+    deps: ["1.2"]
+    tasks:
+      - {id: routing, name: "next-intl locale routing, detection, switcher", hours: 3, basis: "FR-45, FR-47; switcher keeps page via translated slugs"}
+      - {id: msgs, name: "Message catalogues vi/en/fr, formatting", hours: 2.5, basis: "FR-48; strings extracted as pages are built"}
+      - {id: strapi, name: "Strapi locales + fallback/hide rule", hours: 1.5, basis: "Hide untranslated (Q-3)"}
+    basis: "Native features of both tools"
+    deliverable: "Trilingual routing working"
+  - id: "2.1"
+    epic: "2"
+    title: "Strapi platform setup"
+    role: tech_lead
+    deps: ["1.2"]
+    tasks:
+      - {id: base, name: "Strapi v5 + Postgres, config, API tokens", hours: 2.5, basis: "Docs-driven setup"}
+      - {id: media, name: "R2 upload provider, WebP formats", hours: 2.5, basis: "FR-40; S3 provider + image formats"}
+      - {id: email, name: "Brevo email provider", hours: 2, basis: "SMTP provider config"}
+      - {id: rbac, name: "3 roles & permissions (Admin/Tour/CSKH)", hours: 3.5, basis: "FR-29; field/collection permissions, test each role"}
+    basis: "Mostly configuration"
+    deliverable: "CMS running with roles, media and email"
+  - id: "2.2"
+    epic: "2"
+    title: "Content types & admin layouts"
+    role: tech_lead
+    deps: ["2.1"]
+    tasks:
+      - {id: tour, name: "Tour + itinerary/hotel components, lines, destinations", hours: 6.5, basis: "FR-36..41; i18n fields vs shared fields"}
+      - {id: other, name: "Service+rates, partner, article+topic, inquiry+note, contact, redirect", hours: 5.5, basis: "FR-42..44, FR-34..35"}
+      - {id: layout, name: "Admin edit/list layouts, VI labels", hours: 3.5, basis: "Group fields like D tabs (info/itinerary/price/gallery)"}
+    basis: "Schema via content-type builder, generated by AI"
+    deliverable: "Complete content model"
+  - id: "2.3"
+    epic: "2"
+    title: "Synthetic seed data & publish webhook"
+    role: tech_lead
+    deps: ["2.2"]
+    tasks:
+      - {id: seed, name: "Seed script, synthetic tours/articles (no PII)", hours: 2.5, basis: "Dev data for pages"}
+      - {id: hook, name: "Publish webhook → Next revalidate tags", hours: 3.5, basis: "Architecture flow 2"}
+    basis: "Small"
+    deliverable: "Seeded CMS, live revalidation"
+  - id: "3.1"
+    epic: "3"
+    title: "Home page"
+    role: tech_lead
+    deps: ["1.3", "1.4", "2.3"]
+    tasks:
+      - {id: build, name: "Hero, 6 tour-line grid, CMS-driven", hours: 8.5, basis: "D p.3"}
+      - {id: check, name: "Responsive + locale check", hours: 1.5, basis: "3 breakpoints x 3 locales"}
+    basis: "One page, simple data"
+    deliverable: "Home page"
+  - id: "3.2"
+    epic: "3"
+    title: "Tour catalogue & filters"
+    role: tech_lead
+    deps: ["3.1"]
+    tasks:
+      - {id: list, name: "Cards, price modes, line tabs", hours: 5, basis: "FR-4, FR-7"}
+      - {id: filters, name: "Keyword/destination/duration/price filters, URL state", hours: 6.5, basis: "FR-5; Strapi filter queries"}
+      - {id: mobile, name: "Mobile filter sheet, empty state, clear", hours: 3.5, basis: "FR-6, D p.13"}
+      - {id: test, name: "Filter tests", hours: 1.5, basis: "Combinations from D p.26"}
+    basis: "Most interactive public page"
+    deliverable: "Catalogue with filters"
+  - id: "3.3"
+    epic: "3"
+    title: "Tour detail & itinerary"
+    role: tech_lead
+    deps: ["3.2"]
+    tasks:
+      - {id: detail, name: "Gallery, summary, sections, hotels", hours: 6.5, basis: "FR-9, FR-10, FR-12"}
+      - {id: itin, name: "Itinerary timeline (desktop + mobile)", hours: 5, basis: "FR-11"}
+      - {id: cta, name: "Consult CTA with prefill", hours: 1.5, basis: "FR-13"}
+    basis: "Two mockup pages (D p.5–6)"
+    deliverable: "Tour detail + itinerary"
+  - id: "3.4"
+    epic: "3"
+    title: "Support services pages"
+    role: tech_lead
+    deps: ["3.1"]
+    tasks:
+      - {id: build, name: "Services list/detail, car-rental table", hours: 6.5, basis: "FR-20, FR-21"}
+      - {id: cta, name: "Service request entry", hours: 1.5, basis: "FR-19 (form built in 4.1)"}
+    basis: "Simple CMS pages"
+    deliverable: "Services pages"
+  - id: "3.5"
+    epic: "3"
+    title: "Travel guide (Cẩm nang)"
+    role: tech_lead
+    deps: ["3.1"]
+    tasks:
+      - {id: list, name: "Article list with topic filter", hours: 4, basis: "FR-22"}
+      - {id: detail, name: "Article detail, rich text, related", hours: 6, basis: "FR-23; sanitised rich-text render"}
+    basis: "Blog-style pages"
+    deliverable: "Guide list + article"
+  - id: "3.6"
+    epic: "3"
+    title: "About & contact"
+    role: tech_lead
+    deps: ["3.1"]
+    tasks:
+      - {id: about, name: "About, partner logos, office + map", hours: 4, basis: "FR-25, FR-27"}
+      - {id: form, name: "Contact form → contact_message + email", hours: 3.5, basis: "FR-26"}
+    basis: "One page + simple form"
+    deliverable: "About/contact page"
+  - id: "3.7"
+    epic: "3"
+    title: "Responsive & accessibility pass"
+    role: tech_lead
+    deps: ["3.3", "3.4", "3.5", "3.6"]
+    tasks:
+      - {id: pass, name: "Phone/tablet pass across all pages", hours: 6.5, basis: "NFR-7, D p.13"}
+      - {id: a11y, name: "Labels, contrast, keyboard basics", hours: 2.5, basis: "NFR-7 [ASSUMPTION] WCAG AA basics"}
+    basis: "Fix-up pass after page builds"
+    deliverable: "Responsive site"
+  - id: "4.1"
+    epic: "4"
+    title: "Consultation request form"
+    role: tech_lead
+    deps: ["3.3"]
+    tasks:
+      - {id: form, name: "Form fields, prefill, Zod validation, keep data", hours: 6.5, basis: "FR-14, FR-15"}
+      - {id: confirm, name: "Success panel with TV code", hours: 1.5, basis: "FR-16"}
+      - {id: service, name: "Service-request variant", hours: 1.5, basis: "FR-19, A-7"}
+    basis: "D p.7"
+    deliverable: "Working form UI"
+  - id: "4.2"
+    epic: "4"
+    title: "Lead creation pipeline"
+    role: tech_lead
+    deps: ["4.1"]
+    tasks:
+      - {id: action, name: "Server action → Strapi create (scoped token)", hours: 2.5, basis: "Architecture flow 3"}
+      - {id: code, name: "TV-NNN sequence, status, initial note", hours: 2.5, basis: "TD-4"}
+      - {id: spam, name: "Turnstile, rate limit, honeypot", hours: 2.5, basis: "NFR-4, R-7"}
+    basis: "Security-relevant; reviewed carefully"
+    deliverable: "Leads stored safely"
+  - id: "4.3"
+    epic: "4"
+    title: "Transactional emails"
+    role: tech_lead
+    deps: ["4.2"]
+    tasks:
+      - {id: tpl, name: "Customer email x3 locales + sales email", hours: 5, basis: "FR-17, FR-18; responsive HTML templates"}
+      - {id: send, name: "Send after commit, failure log/retry", hours: 2.5, basis: "TD-4"}
+      - {id: dns, name: "SPF/DKIM/DMARC with customer, deliverability test", hours: 1.5, basis: "R-6, Q-8"}
+    basis: "Two templates, three locales"
+    deliverable: "Emails delivered to inbox"
+  - id: "5.1"
+    epic: "5"
+    title: "Lead handling in admin"
+    role: tech_lead
+    deps: ["4.2"]
+    tasks:
+      - {id: list, name: "Inquiry list columns, filters, search", hours: 2.5, basis: "FR-32 (native list view config)"}
+      - {id: history, name: "Status change → auto note, history view", hours: 5, basis: "FR-35; lifecycle service + admin field layout"}
+      - {id: perm, name: "CSKH permissions, deep link from email", hours: 1.5, basis: "FR-18, FR-29"}
+    basis: "Mostly native Strapi + one lifecycle service"
+    deliverable: "CSKH can work leads end to end"
+  - id: "5.2"
+    epic: "5"
+    title: "Excel export of filtered leads"
+    role: tech_lead
+    deps: ["5.1"]
+    tasks:
+      - {id: endpoint, name: "Export endpoint honouring filters", hours: 4, basis: "TD-7; exceljs"}
+      - {id: button, name: "Admin action button", hours: 3, basis: "Strapi admin extension API"}
+    basis: "Custom admin extension, first-time risk"
+    deliverable: "xlsx export"
+  - id: "5.3"
+    epic: "5"
+    title: "Lead dashboard"
+    role: tech_lead
+    deps: ["5.1"]
+    tasks:
+      - {id: api, name: "Aggregate queries (today, week, per day, per line)", hours: 3, basis: "FR-31"}
+      - {id: widget, name: "Admin homepage widget with 3 KPIs + 2 charts", hours: 6.5, basis: "TD-9; React + chart lib"}
+    basis: "Custom admin UI"
+    deliverable: "Dashboard"
+  - id: "5.4"
+    epic: "5"
+    title: "Previews, SEO fields & admin branding"
+    role: tech_lead
+    deps: ["2.3", "3.5"]
+    tasks:
+      - {id: preview, name: "Draft preview routes for tour/article", hours: 5, basis: "TD-3; FR-37, FR-44"}
+      - {id: brand, name: "Admin logo/colours, staff accounts", hours: 1.5, basis: "FR-30"}
+    basis: "Preview support in Community to verify (TD-3 risk)"
+    deliverable: "Editors can preview before publishing"
+  - id: "6.1"
+    epic: "6"
+    title: "SEO technical"
+    role: tech_lead
+    deps: ["3.7"]
+    tasks:
+      - {id: meta, name: "Metadata, OG, canonical, hreflang", hours: 2.5, basis: "FR-49"}
+      - {id: sitemap, name: "Sitemap (all locales), robots, JSON-LD", hours: 3.5, basis: "FR-49"}
+    basis: "Next.js built-ins"
+    deliverable: "SEO-ready pages"
+  - id: "6.2"
+    epic: "6"
+    title: "Wix URL redirects"
+    role: tech_lead
+    deps: ["6.1"]
+    tasks:
+      - {id: map, name: "Crawl Wix sitemap, build redirect table", hours: 1, basis: "FR-50, R-11"}
+      - {id: mw, name: "Redirect middleware + test", hours: 1, basis: "Collection-driven"}
+    basis: "Small site (3 posts + few pages)"
+    deliverable: "301 map live"
+  - id: "7.1"
+    epic: "7"
+    title: "Import tooling"
+    role: tech_lead
+    deps: ["2.3"]
+    tasks:
+      - {id: sheet, name: "Import template (tour + days + hotels)", hours: 3, basis: "Structured sheet the customer can fill"}
+      - {id: script, name: "Import script via Strapi API + media upload", hours: 6.5, basis: "Idempotent re-runs"}
+    basis: "Saves manual entry across 20 items"
+    deliverable: "Repeatable import"
+  - id: "7.2"
+    epic: "7"
+    title: "Load initial content (20 items, VI)"
+    role: tech_lead
+    deps: ["7.1", "W1"]
+    tasks:
+      - {id: extract, name: "Extract catalogue tours into sheet (AI-assisted)", hours: 7.5, basis: "26 catalogue tours available; 8–14 days each; ~0.5h/item incl. check"}
+      - {id: load, name: "Load, attach images, fix formatting", hours: 7.5, basis: "~0.5h/item incl. image prep"}
+      - {id: review, name: "Visual check of every item, logos, rates", hours: 3.5, basis: "Before UAT"}
+    basis: "A-2: 20 items VI (Q-1 answered 2026-12-06). EN/FR AI translation (Q-2) not estimated here: tech lead chose not to charge it"
+    deliverable: "Site populated"
+  - id: "8.1"
+    epic: "8"
+    title: "End-to-end tests (acceptance checklist)"
+    role: tech_lead
+    deps: ["4.3", "5.2", "5.3", "6.2"]
+    tasks:
+      - {id: e2e, name: "Playwright: 7 groups of D p.26", hours: 9, basis: "AI-generated tests, then stabilise"}
+      - {id: fix, name: "Fix defects found", hours: 5, basis: "First full run"}
+    basis: "Doubles as regression net for handover"
+    deliverable: "Automated acceptance suite"
+  - id: "8.2"
+    epic: "8"
+    title: "Security & GDPR review"
+    role: tech_lead
+    deps: ["8.1"]
+    tasks:
+      - {id: authz, name: "Role-by-role authorisation check, API exposure", hours: 2.5, basis: "NFR-4; leads must not leak"}
+      - {id: web, name: "Headers, uploads, rich text, rate limits", hours: 2.5, basis: "NFR-4"}
+      - {id: gdpr, name: "Privacy notice wiring, retention procedure", hours: 1.5, basis: "NFR-5, Q-7"}
+    basis: "Basic security testing per D p.27"
+    deliverable: "Security checklist signed"
+  - id: "8.3"
+    epic: "8"
+    title: "Performance pass"
+    role: tech_lead
+    deps: ["8.1"]
+    tasks:
+      - {id: perf, name: "Lighthouse, image sizes, caching", hours: 3.5, basis: "NFR-2"}
+    basis: "Small"
+    deliverable: "CWV report"
+  - id: "9.1"
+    epic: "9"
+    title: "Production environment"
+    role: tech_lead
+    deps: ["2.1"]
+    tasks:
+      - {id: vps, name: "VPS, docker compose prod, Cloudflare, TLS", hours: 4, basis: "TD-5"}
+      - {id: backup, name: "Nightly pg_dump → R2 + restore test", hours: 3, basis: "NFR-3"}
+      - {id: mon, name: "Sentry, uptime alerts, deploy script", hours: 2.5, basis: "NFR-11"}
+    basis: "Single-server deploy"
+    deliverable: "Staging + production ready"
+  - id: "9.2"
+    epic: "9"
+    title: "UAT support & fixes"
+    role: tech_lead
+    deps: ["W2"]
+    tasks:
+      - {id: fix, name: "Fix consolidated UAT feedback", hours: 8.5, basis: "One feedback round (A-8)"}
+      - {id: retest, name: "Re-run e2e, confirm with customer", hours: 1.5, basis: "Regression"}
+    basis: "Assumes one consolidated round"
+    deliverable: "UAT sign-off"
+  - id: "9.3"
+    epic: "9"
+    title: "Go-live"
+    role: tech_lead
+    deps: ["9.2"]
+    tasks:
+      - {id: cutover, name: "DNS cutover, smoke tests, redirects check", hours: 3, basis: "Q-9"}
+    basis: "Small site"
+    deliverable: "Live site"
+  - id: "9.4"
+    epic: "9"
+    title: "Handover & training"
+    role: tech_lead
+    deps: ["9.3"]
+    tasks:
+      - {id: runbook, name: "Runbook: deploy, backup/restore, upgrade", hours: 2.5, basis: "NFR-9"}
+      - {id: guide, name: "Admin user guide (VI) with screenshots", hours: 4, basis: "FR-52"}
+      - {id: train, name: "2 training sessions (content, leads)", hours: 3, basis: "FR-52"}
+    basis: "D p.27 handover scope"
+    deliverable: "Handover pack"
+  - id: "10.1"
+    epic: "10"
+    title: "Project coordination (whole project)"
+    role: tech_lead
+    phase: P5
+    deps: ["1.1"]
+    tasks:
+      - {id: status, name: "Weekly status, demos, change control", hours: 12, basis: "~1h/week over ~16 weeks of build"}
+    basis: "Freelancer is also PM; scheduled last on the chart but spread across the project in reality"
+    deliverable: "Status notes, demo recordings"
+waits:
+  - {id: W1, name: "Customer supplies approved content (copy, photos, prices, logos)", phase: P4, days: 15, deps: ["1.1"]}
+  - {id: W2, name: "Customer UAT window", phase: P5, days: 10, deps: ["8.2", "8.3", "9.1", "7.2"]}
+milestones:
+  - {id: M1, name: "Kickoff", phase: P0, day: 0}
+  - {id: M2, name: "CMS & content model ready", phase: P1, after: ["2.3"]}
+  - {id: M3, name: "Feature complete (ready for QA)", phase: P3, after: ["5.2", "5.3", "5.4", "4.3", "3.7"]}
+  - {id: M4, name: "UAT start", phase: P5, after: ["8.2", "8.3", "9.1", "7.2"]}
+  - {id: M5, name: "Go-live", phase: P5, after: ["9.3"]}
+gantt: {rows: [story, phase]}
+riskiest:
+  - "Customer insists on the Angular + .NET stack or pixel-matched admin (R-1): estimate below no longer applies"
+  - "Content supply late (W1) — gates migration and UAT"
+  - "Strapi admin extensions (export button, dashboard widget, preview) on Community edition (TD-3, TD-7, TD-9)"
+calibration:
+  - "No historical project data available. Uncalibrated; compare actual vs estimate per story after delivery."
+  - "Comparison option (Angular 21 SSR + .NET 10, customer doc stack): [ASSUMPTION] ~1.8–2.2x these hours — the 12 admin screens, auth/JWT/refresh, the REST API and i18n plumbing are hand-built instead of configured. Not estimated bottom-up."
+assumptions:
+  - "AI pace not reached (agents help less than assumed) → hours up ~20–30% on build stories (epics 2–7)."
+  - "Part-time capacity 4 productive h/day, 5 days/week → calendar as shown; full-time (8h) halves the build duration, waits unchanged."
+  - "EN/FR AI translation of the 20 items + UI (Q-2), with one Defavico review round, is in scope but NOT in these hours (~26 h absorbed by the tech lead). Extra review rounds or more items are change requests."
+  - "Migration > 20 items (26 tours in catalogue) → ~+1 h per extra item."
+  - "More than one UAT feedback round → +8–12 h per round."
+  - "Column pinning or pixel-matched admin required → custom admin pages, +40–120 h."
+excludes:
+  - "Recurring infra (infra-cost.md) — paid by Defavico"
+  - "Copywriting, photography, professional human translation (AI translation + Defavico review is included at no charge)"
+  - "Online payment, manifest, rooming list, live operations (phase 2)"
+  - "Post-launch maintenance / framework upgrades (offer a retainer)"
+  - "Prototype"

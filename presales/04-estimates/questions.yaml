@@ -1,0 +1,124 @@
+meta:
+  title: "Câu hỏi làm rõ: Website Defavico Travel (Giai đoạn 1)"
+  sheet: "Câu hỏi"
+  respondent: "Defavico Travel"
+  deal: "Defavico Travel — website & tour admin, phase 1"
+  date: "2026-12-05"
+  status: DRAFT
+  sort_by_tier: true
+questions:
+  - id: "Q-1"
+    tier: 1
+    item: "Số lượng tour và bài viết cần chuyển"
+    detail:
+      - "Catalogue hiện có 26 tour (2 Luxury, 2 hành hương, EU001–EU022), trong khi báo giá ghi chuyển 20 tour/bài viết."
+      - "Giai đoạn 1 cần đưa lên bao nhiêu tour và bao nhiêu bài cẩm nang?"
+    spec_ref: "Thiết kế tr.27; Catalogue tr.4–33; FR-51"
+    impact: "Khối lượng nhập liệu tăng hoặc giảm theo từng mục, kéo theo chi phí và mốc chuyển nội dung."
+  - id: "Q-2"
+    tier: 1
+    item: "Nội dung tiếng Anh và tiếng Pháp"
+    detail:
+      - "Bản tiếng Anh và tiếng Pháp do Defavico cung cấp (đã duyệt), hay cần bên phát triển dịch rồi Defavico duyệt?"
+      - "Có cần đủ ba ngôn ngữ ngay khi ra mắt không?"
+    spec_ref: "FR-45–48"
+    impact: "Nếu bên phát triển phải nhập hoặc dịch nội dung EN/FR thì khối lượng nội dung tăng đáng kể và mốc ra mắt lùi lại."
+  - id: "Q-4"
+    tier: 1
+    item: "Trang quản trị dùng CMS có sẵn"
+    detail:
+      - "Defavico có đồng ý dùng CMS mã nguồn mở (Strapi) cho trang quản trị, nghiệm thu theo danh sách chức năng ở trang 26?"
+      - "Cách này thay cho việc làm giống từng pixel thiết kế trang 14–25."
+      - "Bảng yêu cầu tư vấn có bắt buộc tính năng ghim cột không?"
+    spec_ref: "Thiết kế tr.14–26; FR-28–44; FR-33"
+    impact: "Nếu bắt buộc giao diện quản trị giống hệt thiết kế hoặc phải có ghim cột thì phải làm thêm trang quản trị riêng: chi phí và thời gian tăng đáng kể."
+  - id: "Q-3"
+    tier: 2
+    item: "Ngôn ngữ mặc định và nội dung chưa dịch"
+    detail:
+      - "Ngôn ngữ mặc định là tiếng Việt?"
+      - "Tour hoặc bài chưa có bản dịch thì ẩn ở trang EN/FR, hay hiện bằng tiếng Việt?"
+    spec_ref: "FR-47"
+    impact: "Thay đổi quy tắc hiển thị và SEO theo ngôn ngữ."
+  - id: "Q-5"
+    tier: 2
+    item: "Các mục có trên web cũ nhưng không có trong thiết kế"
+    detail:
+      - "Web hiện tại có Passport, Shopping, Vận chuyển hàng hóa, đăng ký nhận tin, đánh giá khách hàng và phần đội ngũ."
+      - "Giai đoạn 1 bỏ hay giữ các mục này?"
+    spec_ref: "Thiết kế tr.9, tr.12; web Wix hiện tại"
+    impact: "Mỗi mục giữ lại là thêm trang hoặc loại nội dung cần xây dựng."
+  - id: "Q-6"
+    tier: 2
+    item: "Đơn vị tiền tệ của giá tour"
+    detail:
+      - "Giá tham khảo hiển thị bằng EUR hay VNĐ? Mỗi tour chỉ dùng một đơn vị tiền?"
+    spec_ref: "Thiết kế tr.4, tr.21; FR-7, FR-39"
+    impact: "Hiển thị nhiều đơn vị tiền hoặc quy đổi tỷ giá là phạm vi bổ sung."
+  - id: "Q-7"
+    tier: 2
+    item: "Bảo vệ dữ liệu cá nhân (GDPR)"
+    detail:
+      - "Dữ liệu khách để lại khi yêu cầu tư vấn được lưu trong bao lâu?"
+      - "Defavico đã có chính sách bảo mật hoặc điều khoản sử dụng chưa?"
+    spec_ref: "NFR-5"
+    impact: "Nếu cần soạn chính sách hoặc làm chức năng tự động xóa dữ liệu thì phạm vi tăng thêm."
+  - id: "Q-8"
+    tier: 2
+    item: "Email gửi đi và cấu hình tên miền"
+    detail:
+      - "Email gửi đi từ địa chỉ nào (ví dụ tuvan@defavico-travel.com)?"
+      - "Ai quản lý DNS để cấu hình SPF/DKIM?"
+      - "Email báo yêu cầu mới gửi đến hộp thư nào?"
+    spec_ref: "Thiết kế tr.8; FR-17–18"
+    impact: "Thiếu quyền DNS thì email dễ vào thư rác, và việc kiểm thử email bị chậm lại."
+  - id: "Q-9"
+    tier: 3
+    item: "Tên miền và ngày chuyển sang web mới"
+    detail:
+      - "Tên miền defavico-travel.com hiện đang trỏ về đâu? Ngày dự kiến chuyển sang web mới?"
+    spec_ref: "FR-50, FR-52"
+    impact: "Quyết định kế hoạch go-live và chuyển hướng URL cũ."
+  - id: "Q-10"
+    tier: 3
+    item: "Tài khoản hosting và chi phí vận hành"
+    detail:
+      - "Máy chủ, lưu trữ ảnh và dịch vụ email đứng tên Defavico và Defavico thanh toán hằng tháng (ước khoảng €9–20/tháng)?"
+    spec_ref: "infra-cost"
+    impact: "Ảnh hưởng chi phí vận hành và quy trình bàn giao."
+  - id: "Q-11"
+    tier: 3
+    item: "Yêu cầu dịch vụ lẻ"
+    detail:
+      - "Yêu cầu dịch vụ (visa, thuê xe, vé…) dùng chung biểu mẫu và dãy mã TV với yêu cầu tour?"
+    spec_ref: "Thiết kế tr.9; FR-19"
+    impact: "Nếu cần luồng và trạng thái riêng thì phải làm thêm một biểu mẫu và màn quản lý."
+  - id: "Q-12"
+    tier: 3
+    item: "Lời nhắn từ form Liên hệ"
+    detail:
+      - "Lời nhắn từ form Liên hệ có đưa vào bảng yêu cầu tư vấn và gửi email báo không?"
+    spec_ref: "Thiết kế tr.12; FR-26"
+    impact: "Ảnh hưởng nhỏ đến cách xử lý trong trang quản trị."
+  - id: "Q-13"
+    tier: 3
+    item: "Số tài khoản nhân viên và cách đăng nhập"
+    detail:
+      - "Có khoảng bao nhiêu nhân viên dùng trang quản trị? Có cần đăng nhập bằng Google hoặc Microsoft (SSO) không?"
+    spec_ref: "Thiết kế tr.14, tr.25; FR-28–30"
+    impact: "SSO không có trong bản CMS miễn phí: sẽ phát sinh phí bản quyền hoặc phải làm thêm."
+  - id: "Q-14"
+    tier: 3
+    item: "Thời hạn, ngân sách và người duyệt"
+    detail:
+      - "Thời gian mong muốn ra mắt? Ai bên Defavico duyệt nghiệm thu?"
+    spec_ref: "Kế hoạch dự án"
+    impact: "Quyết định lịch triển khai và năng lực cần bố trí."
+  - id: "Q-15"
+    tier: 3
+    item: "Nội dung và hình ảnh đầu vào"
+    detail:
+      - "Ai cung cấp nội dung trang Giới thiệu, bảng giá thuê xe và logo đối tác?"
+      - "Đã có ảnh bản quyền cho từng tour chưa?"
+    spec_ref: "Thiết kế tr.22–23, tr.27; FR-51"
+    impact: "Nội dung đến muộn sẽ làm lùi mốc chuyển nội dung và UAT."

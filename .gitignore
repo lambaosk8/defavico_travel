@@ -1,0 +1,5 @@
+.envrc
+.env*
+/*.pdf
+*.done
+.DS_Store

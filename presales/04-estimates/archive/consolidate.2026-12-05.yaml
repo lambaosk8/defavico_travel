@@ -1,0 +1,1812 @@
+meta:
+  title: Bao & Co. x Defavico Travel - Website & quản trị tour GĐ1 - Consolidated WBS Estimate
+  client: Defavico Travel
+  deal: Defavico Travel — website & tour admin, phase 1
+  version: '1.0'
+  date: '2026-12-05'
+  status: DRAFT
+  currency: VND
+  basis: Next.js + Strapi v5 Community; 1 Tech Lead part-time (20 h/tuần), có AI hỗ trợ; 20 mục nội dung VI; nghiệm thu theo
+    chức năng (tr.26)
+document_control:
+  fields:
+  - field: Reviewed / approved by
+    value: TBD
+    note: Tech Lead (freelance) ký duyệt trước khi gửi
+    editable: true
+  - field: Confidence
+    value: REDUCED
+    note: Bỏ bước Well-Architected/cloud-native (1 VPS); chưa có dữ liệu hiệu chỉnh; 15 câu hỏi OPEN
+  - field: Must close before issue
+    value: Q-1, Q-2, Q-4
+    note: Ba câu làm thay đổi số giờ nhiều nhất
+  revision_history:
+  - version: '1.0'
+    date: '2026-12-05'
+    change: Initial. Headline khớp gen_gantt (build 362.0 h, total 138,638,271 VND).
+proposal_inputs:
+- key: start_date
+  input: Ngày bắt đầu
+  value: TBD
+  note: Xác nhận khi ký hợp đồng.
+  editable: true
+- key: sprint_len
+  input: Độ dài sprint (tuần)
+  value: 1
+  editable: true
+- key: sprints
+  input: Số sprint
+  value: 21
+  editable: true
+  note: Theo lịch gen_gantt (part-time).
+- key: weeks
+  input: Tổng số tuần
+  formula: ={PI:sprint_len}*{PI:sprints}
+  note: Tự tính.
+- key: contingency_pct
+  input: Dự phòng %
+  value: 0.2
+  fmt: pct
+  editable: true
+  note: Theo CLAUDE.md của deal.
+- key: hours_per_week
+  input: Giờ làm/tuần (cơ sở FTE)
+  value: 20
+  editable: true
+  note: Part-time 4 h/ngày x 5 ngày.
+- key: prod_months
+  input: Số tháng vận hành tính chi phí hạ tầng
+  value: 12
+  editable: true
+- key: payment_terms
+  input: Điều khoản thanh toán
+  value: Thanh toán trong 7 ngày kể từ mốc
+  editable: true
+questions:
+  title: 'Câu hỏi làm rõ: Website Defavico Travel (Giai đoạn 1)'
+  respondent: Defavico Travel
+  rows:
+  - id: Q-1
+    tier: 1
+    item: Số lượng tour và bài viết cần chuyển
+    detail:
+    - Catalogue hiện có 26 tour (2 Luxury, 2 hành hương, EU001–EU022), trong khi báo giá ghi chuyển 20 tour/bài viết.
+    - Giai đoạn 1 cần đưa lên bao nhiêu tour và bao nhiêu bài cẩm nang?
+    spec_ref: Thiết kế tr.27; Catalogue tr.4–33; FR-51
+    impact: Khối lượng nhập liệu tăng hoặc giảm theo từng mục, kéo theo chi phí và mốc chuyển nội dung.
+  - id: Q-2
+    tier: 1
+    item: Nội dung tiếng Anh và tiếng Pháp
+    detail:
+    - Bản tiếng Anh và tiếng Pháp do Defavico cung cấp (đã duyệt), hay cần bên phát triển dịch rồi Defavico duyệt?
+    - Có cần đủ ba ngôn ngữ ngay khi ra mắt không?
+    spec_ref: FR-45–48
+    impact: Nếu bên phát triển phải nhập hoặc dịch nội dung EN/FR thì khối lượng nội dung tăng đáng kể và mốc ra mắt lùi lại.
+  - id: Q-4
+    tier: 1
+    item: Trang quản trị dùng CMS có sẵn
+    detail:
+    - Defavico có đồng ý dùng CMS mã nguồn mở (Strapi) cho trang quản trị, nghiệm thu theo danh sách chức năng ở trang 26?
+    - Cách này thay cho việc làm giống từng pixel thiết kế trang 14–25.
+    - Bảng yêu cầu tư vấn có bắt buộc tính năng ghim cột không?
+    spec_ref: Thiết kế tr.14–26; FR-28–44; FR-33
+    impact: 'Nếu bắt buộc giao diện quản trị giống hệt thiết kế hoặc phải có ghim cột thì phải làm thêm trang quản trị riêng:
+      chi phí và thời gian tăng đáng kể.'
+  - id: Q-3
+    tier: 2
+    item: Ngôn ngữ mặc định và nội dung chưa dịch
+    detail:
+    - Ngôn ngữ mặc định là tiếng Việt?
+    - Tour hoặc bài chưa có bản dịch thì ẩn ở trang EN/FR, hay hiện bằng tiếng Việt?
+    spec_ref: FR-47
+    impact: Thay đổi quy tắc hiển thị và SEO theo ngôn ngữ.
+  - id: Q-5
+    tier: 2
+    item: Các mục có trên web cũ nhưng không có trong thiết kế
+    detail:
+    - Web hiện tại có Passport, Shopping, Vận chuyển hàng hóa, đăng ký nhận tin, đánh giá khách hàng và phần đội ngũ.
+    - Giai đoạn 1 bỏ hay giữ các mục này?
+    spec_ref: Thiết kế tr.9, tr.12; web Wix hiện tại
+    impact: Mỗi mục giữ lại là thêm trang hoặc loại nội dung cần xây dựng.
+  - id: Q-6
+    tier: 2
+    item: Đơn vị tiền tệ của giá tour
+    detail:
+    - Giá tham khảo hiển thị bằng EUR hay VNĐ? Mỗi tour chỉ dùng một đơn vị tiền?
+    spec_ref: Thiết kế tr.4, tr.21; FR-7, FR-39
+    impact: Hiển thị nhiều đơn vị tiền hoặc quy đổi tỷ giá là phạm vi bổ sung.
+  - id: Q-7
+    tier: 2
+    item: Bảo vệ dữ liệu cá nhân (GDPR)
+    detail:
+    - Dữ liệu khách để lại khi yêu cầu tư vấn được lưu trong bao lâu?
+    - Defavico đã có chính sách bảo mật hoặc điều khoản sử dụng chưa?
+    spec_ref: NFR-5
+    impact: Nếu cần soạn chính sách hoặc làm chức năng tự động xóa dữ liệu thì phạm vi tăng thêm.
+  - id: Q-8
+    tier: 2
+    item: Email gửi đi và cấu hình tên miền
+    detail:
+    - Email gửi đi từ địa chỉ nào (ví dụ tuvan@defavico-travel.com)?
+    - Ai quản lý DNS để cấu hình SPF/DKIM?
+    - Email báo yêu cầu mới gửi đến hộp thư nào?
+    spec_ref: Thiết kế tr.8; FR-17–18
+    impact: Thiếu quyền DNS thì email dễ vào thư rác, và việc kiểm thử email bị chậm lại.
+  - id: Q-9
+    tier: 3
+    item: Tên miền và ngày chuyển sang web mới
+    detail:
+    - Tên miền defavico-travel.com hiện đang trỏ về đâu? Ngày dự kiến chuyển sang web mới?
+    spec_ref: FR-50, FR-52
+    impact: Quyết định kế hoạch go-live và chuyển hướng URL cũ.
+  - id: Q-10
+    tier: 3
+    item: Tài khoản hosting và chi phí vận hành
+    detail:
+    - Máy chủ, lưu trữ ảnh và dịch vụ email đứng tên Defavico và Defavico thanh toán hằng tháng (ước khoảng €9–20/tháng)?
+    spec_ref: infra-cost
+    impact: Ảnh hưởng chi phí vận hành và quy trình bàn giao.
+  - id: Q-11
+    tier: 3
+    item: Yêu cầu dịch vụ lẻ
+    detail:
+    - Yêu cầu dịch vụ (visa, thuê xe, vé…) dùng chung biểu mẫu và dãy mã TV với yêu cầu tour?
+    spec_ref: Thiết kế tr.9; FR-19
+    impact: Nếu cần luồng và trạng thái riêng thì phải làm thêm một biểu mẫu và màn quản lý.
+  - id: Q-12
+    tier: 3
+    item: Lời nhắn từ form Liên hệ
+    detail:
+    - Lời nhắn từ form Liên hệ có đưa vào bảng yêu cầu tư vấn và gửi email báo không?
+    spec_ref: Thiết kế tr.12; FR-26
+    impact: Ảnh hưởng nhỏ đến cách xử lý trong trang quản trị.
+  - id: Q-13
+    tier: 3
+    item: Số tài khoản nhân viên và cách đăng nhập
+    detail:
+    - Có khoảng bao nhiêu nhân viên dùng trang quản trị? Có cần đăng nhập bằng Google hoặc Microsoft (SSO) không?
+    spec_ref: Thiết kế tr.14, tr.25; FR-28–30
+    impact: 'SSO không có trong bản CMS miễn phí: sẽ phát sinh phí bản quyền hoặc phải làm thêm.'
+  - id: Q-14
+    tier: 3
+    item: Thời hạn, ngân sách và người duyệt
+    detail:
+    - Thời gian mong muốn ra mắt? Ai bên Defavico duyệt nghiệm thu?
+    spec_ref: Kế hoạch dự án
+    impact: Quyết định lịch triển khai và năng lực cần bố trí.
+  - id: Q-15
+    tier: 3
+    item: Nội dung và hình ảnh đầu vào
+    detail:
+    - Ai cung cấp nội dung trang Giới thiệu, bảng giá thuê xe và logo đối tác?
+    - Đã có ảnh bản quyền cho từng tour chưa?
+    spec_ref: Thiết kế tr.22–23, tr.27; FR-51
+    impact: Nội dung đến muộn sẽ làm lùi mốc chuyển nội dung và UAT.
+assumptions:
+- id: A1
+  text: Defavico cung cấp toàn bộ nội dung, bản dịch EN/FR, ảnh, giá, logo đối tác, bảng giá thuê xe.
+  ref: Q-2, Q-15
+- id: A2
+  text: Chuyển 20 mục nội dung (tour + bài viết), bản tiếng Việt; EN/FR do nhân viên Defavico nhập sau đào tạo.
+  ref: Q-1, Q-2
+- id: A3
+  text: Mỗi tour dùng một đơn vị tiền; không quy đổi tỷ giá.
+  ref: Q-6
+- id: A4
+  text: Defavico sở hữu tên miền, cấp quyền DNS và hộp thư nhận thông báo.
+  ref: Q-8, Q-9
+- id: A5
+  text: Hạ tầng (VPS, R2, Brevo) đứng tên và do Defavico thanh toán.
+  ref: Q-10
+- id: A6
+  text: Trang quản trị dùng Strapi; nghiệm thu theo chức năng tr.26, không theo pixel tr.14–25; không có ghim cột.
+  ref: Q-4
+- id: A7
+  text: Yêu cầu tour, dịch vụ dùng chung một dãy mã TV-NNN.
+  ref: Q-11
+- id: A8
+  text: UAT tối đa 2 tuần với một vòng góp ý tổng hợp.
+  ref: Q-14
+- id: A9
+  text: Nội dung chưa có bản dịch được ẩn ở ngôn ngữ đó; mặc định tiếng Việt.
+  ref: Q-3
+- id: A10
+  text: Lịch tính theo năng lực part-time 4 giờ/ngày; làm full-time rút ngắn thời gian xây dựng khoảng một nửa.
+  ref: Q-14
+dependencies:
+- dependency: Trả lời Q-1, Q-2, Q-4
+  required_by: Chốt phạm vi
+  owner: Defavico
+  status: Open
+  risk_if_delayed: Phạm vi và giá chưa thể chốt
+  needed_by_week: 1
+  blocks: '1.1'
+- dependency: Nội dung đã duyệt (chữ, ảnh, giá, logo)
+  required_by: Chuyển nội dung
+  owner: Defavico
+  status: Open
+  risk_if_delayed: Lùi mốc nội dung và UAT
+  needed_by_week: 4
+  blocks: '7.2'
+- dependency: Quyền DNS + địa chỉ email gửi/nhận
+  required_by: Email giao dịch
+  owner: Defavico
+  status: Open
+  risk_if_delayed: Email vào thư rác
+  needed_by_week: 12
+  blocks: 4.3.dns
+- dependency: Tài khoản VPS, Cloudflare, Brevo đứng tên Defavico
+  required_by: Môi trường production
+  owner: Defavico
+  status: Open
+  risk_if_delayed: Chậm triển khai
+  needed_by_week: 4
+  blocks: '9.1'
+- dependency: Người duyệt UAT sẵn sàng
+  required_by: Nghiệm thu
+  owner: Defavico
+  status: Open
+  risk_if_delayed: Lùi go-live
+  needed_by_week: 17
+  blocks: '9.2'
+exclusions:
+- item: Thanh toán trực tuyến, manifest, rooming list, điều hành đoàn
+  basis: Thiết kế tr.27 — giai đoạn sau
+  how_to_add: Ước lượng riêng cho giai đoạn 2
+- item: Viết nội dung, dịch thuật, chụp ảnh
+  basis: Defavico cung cấp (A1)
+  how_to_add: Báo giá theo số mục/ngôn ngữ
+- item: Nhập bản EN/FR cho 20 mục
+  basis: A2
+  how_to_add: Khoảng 24–32 giờ bổ sung
+- item: Giao diện quản trị giống từng pixel, ghim cột
+  basis: A6
+  how_to_add: Trang quản trị tùy biến, 40–120 giờ
+- item: Newsletter, đánh giá khách hàng, phần đội ngũ, Passport/Shopping/Vận chuyển
+  basis: Không có trong thiết kế
+  how_to_add: Theo trả lời Q-5
+- item: Bảo trì sau go-live, nâng cấp framework
+  basis: Ngoài phạm vi GĐ1
+  how_to_add: Gói bảo trì theo tháng
+- item: Chi phí hạ tầng hằng tháng
+  basis: Defavico trả trực tiếp (A5)
+  how_to_add: —
+- item: SSO, audit log, lịch sử phiên bản nội dung (bản Strapi trả phí)
+  basis: Không có trong bản Community
+  how_to_add: Nâng gói Strapi Growth/Enterprise
+risks:
+- id: R-1
+  risk: Khách yêu cầu stack Angular + .NET hoặc admin giống thiết kế
+  category: Commercial
+  likelihood: 3
+  impact: 5
+  mitigation: Trình hai phương án; ký xác nhận Strapi + nghiệm thu theo chức năng (Q-4)
+  owner: Tech Lead
+- id: R-2
+  risk: Nội dung EN/FR đến muộn hoặc thiếu
+  category: Dependency
+  likelihood: 4
+  impact: 3
+  mitigation: Ra mắt VI trước, bật EN/FR theo từng mục
+  owner: Defavico
+- id: R-3
+  risk: Nội dung, ảnh, giá cung cấp trễ
+  category: Dependency
+  likelihood: 4
+  impact: 3
+  mitigation: Checklist nội dung có hạn; mốc nội dung tách khỏi mốc xây dựng
+  owner: Defavico
+- id: R-4
+  risk: Số lượng nội dung lớn hơn báo giá (26 tour)
+  category: Scope
+  likelihood: 3
+  impact: 3
+  mitigation: Chốt Q-1; tính thêm theo mục
+  owner: Tech Lead
+- id: R-5
+  risk: Một người làm part-time (bus factor 1)
+  category: Delivery
+  likelihood: 3
+  impact: 4
+  mitigation: Lịch dạng khoảng; tài liệu cập nhật; thanh toán theo mốc
+  owner: Tech Lead
+- id: R-6
+  risk: Email giao dịch vào thư rác
+  category: Technical
+  likelihood: 3
+  impact: 3
+  mitigation: SPF/DKIM sớm; kiểm thử trước go-live
+  owner: Tech Lead
+- id: R-7
+  risk: Spam qua form công khai
+  category: Security
+  likelihood: 3
+  impact: 2
+  mitigation: Turnstile, rate limit, honeypot
+  owner: Tech Lead
+- id: R-8
+  risk: Thiếu chính sách GDPR
+  category: Compliance
+  likelihood: 3
+  impact: 3
+  mitigation: Defavico cung cấp chính sách; dữ liệu lưu tại EU
+  owner: Defavico
+- id: R-9
+  risk: Giới hạn của Strapi (export, dashboard, preview)
+  category: Technical
+  likelihood: 3
+  impact: 2
+  mitigation: Đã tính task tùy biến nhỏ
+  owner: Tech Lead
+- id: R-10
+  risk: UAT kéo dài hoặc phát sinh yêu cầu mới
+  category: Delivery
+  likelihood: 3
+  impact: 3
+  mitigation: Một vòng góp ý; thay đổi tính riêng
+  owner: Defavico
+rate_card:
+- role: Tech Lead
+  hourly_rate: 319149
+  note: 2.553.191 VNĐ/ngày ÷ 8 (60 triệu/tháng ÷ ~23,5 ngày) — giá tạm, Tech Lead sẽ chốt lại
+phases:
+- name: P0 - Kickoff & foundations
+  week_start: 1
+  week_end: 4
+- name: P1 - CMS & content model
+  week_start: 2
+  week_end: 6
+- name: P2 - Public site & lead capture
+  week_start: 6
+  week_end: 15
+- name: P3 - Admin CRM
+  week_start: 10
+  week_end: 16
+- name: P4 - SEO & content migration
+  week_start: 1
+  week_end: 13
+- name: P5 - QA, launch & handover
+  week_start: 1
+  week_end: 21
+workstreams:
+- name: Alignment & foundations
+- name: CMS & content model
+- name: Public pages
+- name: Lead capture & emails
+- name: Admin CRM customisation
+- name: SEO & redirects
+- name: Content migration
+- name: Quality & security
+- name: Launch & handover
+- name: Project coordination
+capabilities:
+- id: C1
+  label: Website khách hàng (Next.js, 3 ngôn ngữ)
+  band: committed
+- id: C2
+  label: CMS & trang quản trị (Strapi)
+  band: committed
+- id: C3
+  label: Tiếp nhận yêu cầu & email
+  band: committed
+- id: C4
+  label: SEO, redirect & chuyển nội dung
+  band: committed
+- id: C5
+  label: Hạ tầng, go-live & bàn giao
+  band: committed
+- id: XC
+  label: Điều phối, chất lượng & nền tảng chung
+  band: cross_cutting
+wbs:
+  max_rows: 200
+  stories:
+  - id: '1.1'
+    title: Kickoff & scope sign-off
+    desc: Short alignment; customer already has a detailed design doc
+    deliverable: Signed scope, content checklist
+    dependency: ''
+  - id: '1.2'
+    title: Repo, dev environment & CI
+    desc: Standard scaffold
+    deliverable: Running local stack, green CI
+    dependency: '1.1'
+  - id: '1.3'
+    title: Design system & layout
+    desc: Visual fidelity to D customer mockups
+    deliverable: Layout + component kit
+    dependency: '1.2'
+  - id: '1.4'
+    title: i18n foundation (vi/en/fr)
+    desc: Native features of both tools
+    deliverable: Trilingual routing working
+    dependency: '1.2'
+  - id: '2.1'
+    title: Strapi platform setup
+    desc: Mostly configuration
+    deliverable: CMS running with roles, media and email
+    dependency: '1.2'
+  - id: '2.2'
+    title: Content types & admin layouts
+    desc: Schema via content-type builder, generated by AI
+    deliverable: Complete content model
+    dependency: '2.1'
+  - id: '2.3'
+    title: Synthetic seed data & publish webhook
+    desc: Small
+    deliverable: Seeded CMS, live revalidation
+    dependency: '2.2'
+  - id: '3.1'
+    title: Home page
+    desc: One page, simple data
+    deliverable: Home page
+    dependency: 1.3, 1.4, 2.3
+  - id: '3.2'
+    title: Tour catalogue & filters
+    desc: Most interactive public page
+    deliverable: Catalogue with filters
+    dependency: '3.1'
+  - id: '3.3'
+    title: Tour detail & itinerary
+    desc: Two mockup pages (D p.5–6)
+    deliverable: Tour detail + itinerary
+    dependency: '3.2'
+  - id: '3.4'
+    title: Support services pages
+    desc: Simple CMS pages
+    deliverable: Services pages
+    dependency: '3.1'
+  - id: '3.5'
+    title: Travel guide (Cẩm nang)
+    desc: Blog-style pages
+    deliverable: Guide list + article
+    dependency: '3.1'
+  - id: '3.6'
+    title: About & contact
+    desc: One page + simple form
+    deliverable: About/contact page
+    dependency: '3.1'
+  - id: '3.7'
+    title: Responsive & accessibility pass
+    desc: Fix-up pass after page builds
+    deliverable: Responsive site
+    dependency: 3.3, 3.4, 3.5, 3.6
+  - id: '4.1'
+    title: Consultation request form
+    desc: D p.7
+    deliverable: Working form UI
+    dependency: '3.3'
+  - id: '4.2'
+    title: Lead creation pipeline
+    desc: Security-relevant; reviewed carefully
+    deliverable: Leads stored safely
+    dependency: '4.1'
+  - id: '4.3'
+    title: Transactional emails
+    desc: Two templates, three locales
+    deliverable: Emails delivered to inbox
+    dependency: '4.2'
+  - id: '5.1'
+    title: Lead handling in admin
+    desc: Mostly native Strapi + one lifecycle service
+    deliverable: CSKH can work leads end to end
+    dependency: '4.2'
+  - id: '5.2'
+    title: Excel export of filtered leads
+    desc: Custom admin extension, first-time risk
+    deliverable: xlsx export
+    dependency: '5.1'
+  - id: '5.3'
+    title: Lead dashboard
+    desc: Custom admin UI
+    deliverable: Dashboard
+    dependency: '5.1'
+  - id: '5.4'
+    title: Previews, SEO fields & admin branding
+    desc: Preview support in Community to verify (TD-3 risk)
+    deliverable: Editors can preview before publishing
+    dependency: 2.3, 3.5
+  - id: '6.1'
+    title: SEO technical
+    desc: Next.js built-ins
+    deliverable: SEO-ready pages
+    dependency: '3.7'
+  - id: '6.2'
+    title: Wix URL redirects
+    desc: Small site (3 posts + few pages)
+    deliverable: 301 map live
+    dependency: '6.1'
+  - id: '7.1'
+    title: Import tooling
+    desc: Saves manual entry across 20 items
+    deliverable: Repeatable import
+    dependency: '2.3'
+  - id: '7.2'
+    title: Load initial content (20 items, VI)
+    desc: 'A-2: 20 items VI; EN/FR by customer staff after training (Q-1, Q-2)'
+    deliverable: Site populated
+    dependency: 7.1, W1
+  - id: '8.1'
+    title: End-to-end tests (acceptance checklist)
+    desc: Doubles as regression net for handover
+    deliverable: Automated acceptance suite
+    dependency: 4.3, 5.2, 5.3, 6.2
+  - id: '8.2'
+    title: Security & GDPR review
+    desc: Basic security testing per D p.27
+    deliverable: Security checklist signed
+    dependency: '8.1'
+  - id: '8.3'
+    title: Performance pass
+    desc: Small
+    deliverable: CWV report
+    dependency: '8.1'
+  - id: '9.1'
+    title: Production environment
+    desc: Single-server deploy
+    deliverable: Staging + production ready
+    dependency: '2.1'
+  - id: '9.2'
+    title: UAT support & fixes
+    desc: Assumes one consolidated round
+    deliverable: UAT sign-off
+    dependency: W2
+  - id: '9.3'
+    title: Go-live
+    desc: Small site
+    deliverable: Live site
+    dependency: '9.2'
+  - id: '9.4'
+    title: Handover & training
+    desc: D p.27 handover scope
+    deliverable: Handover pack
+    dependency: '9.3'
+  - id: '10.1'
+    title: Project coordination (whole project)
+    desc: Freelancer is also PM; scheduled last on the chart but spread across the project in reality
+    deliverable: Status notes, demo recordings
+    dependency: '1.1'
+  tasks:
+  - id: 1.1.kickoff
+    story: '1.1'
+    workstream: Alignment & foundations
+    name: Kickoff meeting, walk the design doc
+    desc: 'Kickoff meeting, walk the design doc — basis: One 2h session'
+    phase: P0 - Kickoff & foundations
+    capability: XC
+    scope_type: Build
+    role: Tech Lead
+    hours: 2
+    dependency: ''
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 1.1.answers
+    story: '1.1'
+    workstream: Alignment & foundations
+    name: Process Q-1..Q-15 answers, update scope
+    desc: 'Process Q-1..Q-15 answers, update scope — basis: Answers change FR/assumptions'
+    phase: P0 - Kickoff & foundations
+    capability: XC
+    scope_type: Build
+    role: Tech Lead
+    hours: 3
+    dependency: 1.1.kickoff
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 1.1.checklist
+    story: '1.1'
+    workstream: Alignment & foundations
+    name: Content checklist & hand-over dates
+    desc: 'Content checklist & hand-over dates — basis: List of copy/photos/prices/logos per page'
+    phase: P0 - Kickoff & foundations
+    capability: XC
+    scope_type: Build
+    role: Tech Lead
+    hours: 2
+    dependency: 1.1.answers
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 1.2.repo
+    story: '1.2'
+    workstream: Alignment & foundations
+    name: Monorepo (web/, cms/), docker compose dev
+    desc: 'Monorepo (web/, cms/), docker compose dev — basis: Postgres + Mailpit + MinIO locally; scaffold with AI'
+    phase: P0 - Kickoff & foundations
+    capability: XC
+    scope_type: Build
+    role: Tech Lead
+    hours: 4
+    dependency: '1.1'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 1.2.ci
+    story: '1.2'
+    workstream: Alignment & foundations
+    name: 'CI: lint, typecheck, tests, build'
+    desc: 'CI: lint, typecheck, tests, build — basis: GitHub Actions template'
+    phase: P0 - Kickoff & foundations
+    capability: XC
+    scope_type: Build
+    role: Tech Lead
+    hours: 3
+    dependency: 1.2.repo
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 1.2.docs
+    story: '1.2'
+    workstream: Alignment & foundations
+    name: CLAUDE.md conventions, README
+    desc: 'CLAUDE.md conventions, README — basis: Rails for AI agents'
+    phase: P0 - Kickoff & foundations
+    capability: XC
+    scope_type: Build
+    role: Tech Lead
+    hours: 1
+    dependency: 1.2.ci
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 1.3.tokens
+    story: '1.3'
+    workstream: Alignment & foundations
+    name: 'Tokens from mockups: colour, type, spacing'
+    desc: 'Tokens from mockups: colour, type, spacing — basis: Extract from PDF mockups'
+    phase: P0 - Kickoff & foundations
+    capability: XC
+    scope_type: Build
+    role: Tech Lead
+    hours: 4
+    dependency: '1.2'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 1.3.shell
+    story: '1.3'
+    workstream: Alignment & foundations
+    name: Header/nav (tour mega-menu), footer, mobile menu
+    desc: 'Header/nav (tour mega-menu), footer, mobile menu — basis: D p.3, p.13'
+    phase: P0 - Kickoff & foundations
+    capability: XC
+    scope_type: Build
+    role: Tech Lead
+    hours: 8
+    dependency: 1.3.tokens
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 1.3.comps
+    story: '1.3'
+    workstream: Alignment & foundations
+    name: 'Shared components: cards, tags, breadcrumbs, buttons'
+    desc: 'Shared components: cards, tags, breadcrumbs, buttons — basis: shadcn base, restyled'
+    phase: P0 - Kickoff & foundations
+    capability: XC
+    scope_type: Build
+    role: Tech Lead
+    hours: 4
+    dependency: 1.3.shell
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 1.4.routing
+    story: '1.4'
+    workstream: Alignment & foundations
+    name: next-intl locale routing, detection, switcher
+    desc: 'next-intl locale routing, detection, switcher — basis: FR-45, FR-47; switcher keeps page via translated slugs'
+    phase: P0 - Kickoff & foundations
+    capability: XC
+    scope_type: Build
+    role: Tech Lead
+    hours: 4
+    dependency: '1.2'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 1.4.msgs
+    story: '1.4'
+    workstream: Alignment & foundations
+    name: Message catalogues vi/en/fr, formatting
+    desc: 'Message catalogues vi/en/fr, formatting — basis: FR-48; strings extracted as pages are built'
+    phase: P0 - Kickoff & foundations
+    capability: XC
+    scope_type: Build
+    role: Tech Lead
+    hours: 3
+    dependency: 1.4.routing
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 1.4.strapi
+    story: '1.4'
+    workstream: Alignment & foundations
+    name: Strapi locales + fallback/hide rule
+    desc: 'Strapi locales + fallback/hide rule — basis: Hide untranslated (Q-3)'
+    phase: P0 - Kickoff & foundations
+    capability: XC
+    scope_type: Build
+    role: Tech Lead
+    hours: 2
+    dependency: 1.4.msgs
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 2.1.base
+    story: '2.1'
+    workstream: CMS & content model
+    name: Strapi v5 + Postgres, config, API tokens
+    desc: 'Strapi v5 + Postgres, config, API tokens — basis: Docs-driven setup'
+    phase: P1 - CMS & content model
+    capability: C2
+    scope_type: Build
+    role: Tech Lead
+    hours: 3
+    dependency: '1.2'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 2.1.media
+    story: '2.1'
+    workstream: CMS & content model
+    name: R2 upload provider, WebP formats
+    desc: 'R2 upload provider, WebP formats — basis: FR-40; S3 provider + image formats'
+    phase: P1 - CMS & content model
+    capability: C2
+    scope_type: Build
+    role: Tech Lead
+    hours: 3
+    dependency: 2.1.base
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 2.1.email
+    story: '2.1'
+    workstream: CMS & content model
+    name: Brevo email provider
+    desc: 'Brevo email provider — basis: SMTP provider config'
+    phase: P1 - CMS & content model
+    capability: C2
+    scope_type: Build
+    role: Tech Lead
+    hours: 2
+    dependency: 2.1.media
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 2.1.rbac
+    story: '2.1'
+    workstream: CMS & content model
+    name: 3 roles & permissions (Admin/Tour/CSKH)
+    desc: '3 roles & permissions (Admin/Tour/CSKH) — basis: FR-29; field/collection permissions, test each role'
+    phase: P1 - CMS & content model
+    capability: C2
+    scope_type: Build
+    role: Tech Lead
+    hours: 4
+    dependency: 2.1.email
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 2.2.tour
+    story: '2.2'
+    workstream: CMS & content model
+    name: Tour + itinerary/hotel components, lines, destinations
+    desc: 'Tour + itinerary/hotel components, lines, destinations — basis: FR-36..41; i18n fields vs shared fields'
+    phase: P1 - CMS & content model
+    capability: C2
+    scope_type: Build
+    role: Tech Lead
+    hours: 6
+    dependency: '2.1'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 2.2.other
+    story: '2.2'
+    workstream: CMS & content model
+    name: Service+rates, partner, article+topic, inquiry+note, contact, redirect
+    desc: 'Service+rates, partner, article+topic, inquiry+note, contact, redirect — basis: FR-42..44, FR-34..35'
+    phase: P1 - CMS & content model
+    capability: C2
+    scope_type: Build
+    role: Tech Lead
+    hours: 6
+    dependency: 2.2.tour
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 2.2.layout
+    story: '2.2'
+    workstream: CMS & content model
+    name: Admin edit/list layouts, VI labels
+    desc: 'Admin edit/list layouts, VI labels — basis: Group fields like D tabs (info/itinerary/price/gallery)'
+    phase: P1 - CMS & content model
+    capability: C2
+    scope_type: Build
+    role: Tech Lead
+    hours: 4
+    dependency: 2.2.other
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 2.3.seed
+    story: '2.3'
+    workstream: CMS & content model
+    name: Seed script, synthetic tours/articles (no PII)
+    desc: 'Seed script, synthetic tours/articles (no PII) — basis: Dev data for pages'
+    phase: P1 - CMS & content model
+    capability: C2
+    scope_type: Build
+    role: Tech Lead
+    hours: 3
+    dependency: '2.2'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 2.3.hook
+    story: '2.3'
+    workstream: CMS & content model
+    name: Publish webhook → Next revalidate tags
+    desc: 'Publish webhook → Next revalidate tags — basis: Architecture flow 2'
+    phase: P1 - CMS & content model
+    capability: C2
+    scope_type: Build
+    role: Tech Lead
+    hours: 4
+    dependency: 2.3.seed
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 3.1.build
+    story: '3.1'
+    workstream: Public pages
+    name: Hero, 6 tour-line grid, CMS-driven
+    desc: 'Hero, 6 tour-line grid, CMS-driven — basis: D p.3'
+    phase: P2 - Public site & lead capture
+    capability: C1
+    scope_type: Build
+    role: Tech Lead
+    hours: 8
+    dependency: 1.3, 1.4, 2.3
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 3.1.check
+    story: '3.1'
+    workstream: Public pages
+    name: Responsive + locale check
+    desc: 'Responsive + locale check — basis: 3 breakpoints x 3 locales'
+    phase: P2 - Public site & lead capture
+    capability: C1
+    scope_type: Build
+    role: Tech Lead
+    hours: 2
+    dependency: 3.1.build
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 3.2.list
+    story: '3.2'
+    workstream: Public pages
+    name: Cards, price modes, line tabs
+    desc: 'Cards, price modes, line tabs — basis: FR-4, FR-7'
+    phase: P2 - Public site & lead capture
+    capability: C1
+    scope_type: Build
+    role: Tech Lead
+    hours: 6
+    dependency: '3.1'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 3.2.filters
+    story: '3.2'
+    workstream: Public pages
+    name: Keyword/destination/duration/price filters, URL state
+    desc: 'Keyword/destination/duration/price filters, URL state — basis: FR-5; Strapi filter queries'
+    phase: P2 - Public site & lead capture
+    capability: C1
+    scope_type: Build
+    role: Tech Lead
+    hours: 8
+    dependency: 3.2.list
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 3.2.mobile
+    story: '3.2'
+    workstream: Public pages
+    name: Mobile filter sheet, empty state, clear
+    desc: 'Mobile filter sheet, empty state, clear — basis: FR-6, D p.13'
+    phase: P2 - Public site & lead capture
+    capability: C1
+    scope_type: Build
+    role: Tech Lead
+    hours: 4
+    dependency: 3.2.filters
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 3.2.test
+    story: '3.2'
+    workstream: Public pages
+    name: Filter tests
+    desc: 'Filter tests — basis: Combinations from D p.26'
+    phase: P2 - Public site & lead capture
+    capability: C1
+    scope_type: Build
+    role: Tech Lead
+    hours: 2
+    dependency: 3.2.mobile
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 3.3.detail
+    story: '3.3'
+    workstream: Public pages
+    name: Gallery, summary, sections, hotels
+    desc: 'Gallery, summary, sections, hotels — basis: FR-9, FR-10, FR-12'
+    phase: P2 - Public site & lead capture
+    capability: C1
+    scope_type: Build
+    role: Tech Lead
+    hours: 8
+    dependency: '3.2'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 3.3.itin
+    story: '3.3'
+    workstream: Public pages
+    name: Itinerary timeline (desktop + mobile)
+    desc: 'Itinerary timeline (desktop + mobile) — basis: FR-11'
+    phase: P2 - Public site & lead capture
+    capability: C1
+    scope_type: Build
+    role: Tech Lead
+    hours: 6
+    dependency: 3.3.detail
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 3.3.cta
+    story: '3.3'
+    workstream: Public pages
+    name: Consult CTA with prefill
+    desc: 'Consult CTA with prefill — basis: FR-13'
+    phase: P2 - Public site & lead capture
+    capability: C1
+    scope_type: Build
+    role: Tech Lead
+    hours: 2
+    dependency: 3.3.itin
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 3.4.build
+    story: '3.4'
+    workstream: Public pages
+    name: Services list/detail, car-rental table
+    desc: 'Services list/detail, car-rental table — basis: FR-20, FR-21'
+    phase: P2 - Public site & lead capture
+    capability: C1
+    scope_type: Build
+    role: Tech Lead
+    hours: 8
+    dependency: '3.1'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 3.4.cta
+    story: '3.4'
+    workstream: Public pages
+    name: Service request entry
+    desc: 'Service request entry — basis: FR-19 (form built in 4.1)'
+    phase: P2 - Public site & lead capture
+    capability: C1
+    scope_type: Build
+    role: Tech Lead
+    hours: 2
+    dependency: 3.4.build
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 3.5.list
+    story: '3.5'
+    workstream: Public pages
+    name: Article list with topic filter
+    desc: 'Article list with topic filter — basis: FR-22'
+    phase: P2 - Public site & lead capture
+    capability: C1
+    scope_type: Build
+    role: Tech Lead
+    hours: 5
+    dependency: '3.1'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 3.5.detail
+    story: '3.5'
+    workstream: Public pages
+    name: Article detail, rich text, related
+    desc: 'Article detail, rich text, related — basis: FR-23; sanitised rich-text render'
+    phase: P2 - Public site & lead capture
+    capability: C1
+    scope_type: Build
+    role: Tech Lead
+    hours: 7
+    dependency: 3.5.list
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 3.6.about
+    story: '3.6'
+    workstream: Public pages
+    name: About, partner logos, office + map
+    desc: 'About, partner logos, office + map — basis: FR-25, FR-27'
+    phase: P2 - Public site & lead capture
+    capability: C1
+    scope_type: Build
+    role: Tech Lead
+    hours: 5
+    dependency: '3.1'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 3.6.form
+    story: '3.6'
+    workstream: Public pages
+    name: Contact form → contact_message + email
+    desc: 'Contact form → contact_message + email — basis: FR-26'
+    phase: P2 - Public site & lead capture
+    capability: C1
+    scope_type: Build
+    role: Tech Lead
+    hours: 4
+    dependency: 3.6.about
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 3.7.pass
+    story: '3.7'
+    workstream: Public pages
+    name: Phone/tablet pass across all pages
+    desc: 'Phone/tablet pass across all pages — basis: NFR-7, D p.13'
+    phase: P2 - Public site & lead capture
+    capability: C1
+    scope_type: Build
+    role: Tech Lead
+    hours: 8
+    dependency: 3.3, 3.4, 3.5, 3.6
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 3.7.a11y
+    story: '3.7'
+    workstream: Public pages
+    name: Labels, contrast, keyboard basics
+    desc: 'Labels, contrast, keyboard basics — basis: NFR-7 [ASSUMPTION] WCAG AA basics'
+    phase: P2 - Public site & lead capture
+    capability: C1
+    scope_type: Build
+    role: Tech Lead
+    hours: 3
+    dependency: 3.7.pass
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 4.1.form
+    story: '4.1'
+    workstream: Lead capture & emails
+    name: Form fields, prefill, Zod validation, keep data
+    desc: 'Form fields, prefill, Zod validation, keep data — basis: FR-14, FR-15'
+    phase: P2 - Public site & lead capture
+    capability: C3
+    scope_type: Build
+    role: Tech Lead
+    hours: 6
+    dependency: '3.3'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 4.1.confirm
+    story: '4.1'
+    workstream: Lead capture & emails
+    name: Success panel with TV code
+    desc: 'Success panel with TV code — basis: FR-16'
+    phase: P2 - Public site & lead capture
+    capability: C3
+    scope_type: Build
+    role: Tech Lead
+    hours: 2
+    dependency: 4.1.form
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 4.1.service
+    story: '4.1'
+    workstream: Lead capture & emails
+    name: Service-request variant
+    desc: 'Service-request variant — basis: FR-19, A-7'
+    phase: P2 - Public site & lead capture
+    capability: C3
+    scope_type: Build
+    role: Tech Lead
+    hours: 2
+    dependency: 4.1.confirm
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 4.2.action
+    story: '4.2'
+    workstream: Lead capture & emails
+    name: Server action → Strapi create (scoped token)
+    desc: 'Server action → Strapi create (scoped token) — basis: Architecture flow 3'
+    phase: P2 - Public site & lead capture
+    capability: C3
+    scope_type: Build
+    role: Tech Lead
+    hours: 3
+    dependency: '4.1'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 4.2.code
+    story: '4.2'
+    workstream: Lead capture & emails
+    name: TV-NNN sequence, status, initial note
+    desc: 'TV-NNN sequence, status, initial note — basis: TD-4'
+    phase: P2 - Public site & lead capture
+    capability: C3
+    scope_type: Build
+    role: Tech Lead
+    hours: 3
+    dependency: 4.2.action
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 4.2.spam
+    story: '4.2'
+    workstream: Lead capture & emails
+    name: Turnstile, rate limit, honeypot
+    desc: 'Turnstile, rate limit, honeypot — basis: NFR-4, R-7'
+    phase: P2 - Public site & lead capture
+    capability: C3
+    scope_type: Build
+    role: Tech Lead
+    hours: 3
+    dependency: 4.2.code
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 4.3.tpl
+    story: '4.3'
+    workstream: Lead capture & emails
+    name: Customer email x3 locales + sales email
+    desc: 'Customer email x3 locales + sales email — basis: FR-17, FR-18; responsive HTML templates'
+    phase: P2 - Public site & lead capture
+    capability: C3
+    scope_type: Build
+    role: Tech Lead
+    hours: 6
+    dependency: '4.2'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 4.3.send
+    story: '4.3'
+    workstream: Lead capture & emails
+    name: Send after commit, failure log/retry
+    desc: 'Send after commit, failure log/retry — basis: TD-4'
+    phase: P2 - Public site & lead capture
+    capability: C3
+    scope_type: Build
+    role: Tech Lead
+    hours: 3
+    dependency: 4.3.tpl
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 4.3.dns
+    story: '4.3'
+    workstream: Lead capture & emails
+    name: SPF/DKIM/DMARC with customer, deliverability test
+    desc: 'SPF/DKIM/DMARC with customer, deliverability test — basis: R-6, Q-8'
+    phase: P2 - Public site & lead capture
+    capability: C3
+    scope_type: Build
+    role: Tech Lead
+    hours: 2
+    dependency: 4.3.send
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 5.1.list
+    story: '5.1'
+    workstream: Admin CRM customisation
+    name: Inquiry list columns, filters, search
+    desc: 'Inquiry list columns, filters, search — basis: FR-32 (native list view config)'
+    phase: P3 - Admin CRM
+    capability: C2
+    scope_type: Build
+    role: Tech Lead
+    hours: 3
+    dependency: '4.2'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 5.1.history
+    story: '5.1'
+    workstream: Admin CRM customisation
+    name: Status change → auto note, history view
+    desc: 'Status change → auto note, history view — basis: FR-35; lifecycle service + admin field layout'
+    phase: P3 - Admin CRM
+    capability: C2
+    scope_type: Build
+    role: Tech Lead
+    hours: 6
+    dependency: 5.1.list
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 5.1.perm
+    story: '5.1'
+    workstream: Admin CRM customisation
+    name: CSKH permissions, deep link from email
+    desc: 'CSKH permissions, deep link from email — basis: FR-18, FR-29'
+    phase: P3 - Admin CRM
+    capability: C2
+    scope_type: Build
+    role: Tech Lead
+    hours: 2
+    dependency: 5.1.history
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 5.2.endpoint
+    story: '5.2'
+    workstream: Admin CRM customisation
+    name: Export endpoint honouring filters
+    desc: 'Export endpoint honouring filters — basis: TD-7; exceljs'
+    phase: P3 - Admin CRM
+    capability: C2
+    scope_type: Build
+    role: Tech Lead
+    hours: 5
+    dependency: '5.1'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 5.2.button
+    story: '5.2'
+    workstream: Admin CRM customisation
+    name: Admin action button
+    desc: 'Admin action button — basis: Strapi admin extension API'
+    phase: P3 - Admin CRM
+    capability: C2
+    scope_type: Build
+    role: Tech Lead
+    hours: 4
+    dependency: 5.2.endpoint
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 5.3.api
+    story: '5.3'
+    workstream: Admin CRM customisation
+    name: Aggregate queries (today, week, per day, per line)
+    desc: 'Aggregate queries (today, week, per day, per line) — basis: FR-31'
+    phase: P3 - Admin CRM
+    capability: C2
+    scope_type: Build
+    role: Tech Lead
+    hours: 4
+    dependency: '5.1'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 5.3.widget
+    story: '5.3'
+    workstream: Admin CRM customisation
+    name: Admin homepage widget with 3 KPIs + 2 charts
+    desc: 'Admin homepage widget with 3 KPIs + 2 charts — basis: TD-9; React + chart lib'
+    phase: P3 - Admin CRM
+    capability: C2
+    scope_type: Build
+    role: Tech Lead
+    hours: 8
+    dependency: 5.3.api
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 5.4.preview
+    story: '5.4'
+    workstream: Admin CRM customisation
+    name: Draft preview routes for tour/article
+    desc: 'Draft preview routes for tour/article — basis: TD-3; FR-37, FR-44'
+    phase: P3 - Admin CRM
+    capability: C2
+    scope_type: Build
+    role: Tech Lead
+    hours: 6
+    dependency: 2.3, 3.5
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 5.4.brand
+    story: '5.4'
+    workstream: Admin CRM customisation
+    name: Admin logo/colours, staff accounts
+    desc: 'Admin logo/colours, staff accounts — basis: FR-30'
+    phase: P3 - Admin CRM
+    capability: C2
+    scope_type: Build
+    role: Tech Lead
+    hours: 2
+    dependency: 5.4.preview
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 6.1.meta
+    story: '6.1'
+    workstream: SEO & redirects
+    name: Metadata, OG, canonical, hreflang
+    desc: 'Metadata, OG, canonical, hreflang — basis: FR-49'
+    phase: P4 - SEO & content migration
+    capability: C4
+    scope_type: Build
+    role: Tech Lead
+    hours: 4
+    dependency: '3.7'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 6.1.sitemap
+    story: '6.1'
+    workstream: SEO & redirects
+    name: Sitemap (all locales), robots, JSON-LD
+    desc: 'Sitemap (all locales), robots, JSON-LD — basis: FR-49'
+    phase: P4 - SEO & content migration
+    capability: C4
+    scope_type: Build
+    role: Tech Lead
+    hours: 5
+    dependency: 6.1.meta
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 6.2.map
+    story: '6.2'
+    workstream: SEO & redirects
+    name: Crawl Wix sitemap, build redirect table
+    desc: 'Crawl Wix sitemap, build redirect table — basis: FR-50, R-11'
+    phase: P4 - SEO & content migration
+    capability: C4
+    scope_type: Build
+    role: Tech Lead
+    hours: 2
+    dependency: '6.1'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 6.2.mw
+    story: '6.2'
+    workstream: SEO & redirects
+    name: Redirect middleware + test
+    desc: 'Redirect middleware + test — basis: Collection-driven'
+    phase: P4 - SEO & content migration
+    capability: C4
+    scope_type: Build
+    role: Tech Lead
+    hours: 2
+    dependency: 6.2.map
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 7.1.sheet
+    story: '7.1'
+    workstream: Content migration
+    name: Import template (tour + days + hotels)
+    desc: 'Import template (tour + days + hotels) — basis: Structured sheet the customer can fill'
+    phase: P4 - SEO & content migration
+    capability: C4
+    scope_type: Build
+    role: Tech Lead
+    hours: 3
+    dependency: '2.3'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 7.1.script
+    story: '7.1'
+    workstream: Content migration
+    name: Import script via Strapi API + media upload
+    desc: 'Import script via Strapi API + media upload — basis: Idempotent re-runs'
+    phase: P4 - SEO & content migration
+    capability: C4
+    scope_type: Build
+    role: Tech Lead
+    hours: 7
+    dependency: 7.1.sheet
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 7.2.extract
+    story: '7.2'
+    workstream: Content migration
+    name: Extract catalogue tours into sheet (AI-assisted)
+    desc: 'Extract catalogue tours into sheet (AI-assisted) — basis: 26 catalogue tours available; 8–14 days each; ~0.5h/item
+      incl. check'
+    phase: P4 - SEO & content migration
+    capability: C4
+    scope_type: Build
+    role: Tech Lead
+    hours: 8
+    dependency: 7.1, W1
+    deliverable: ''
+    scales_with_count: 'YES'
+  - id: 7.2.load
+    story: '7.2'
+    workstream: Content migration
+    name: Load, attach images, fix formatting
+    desc: 'Load, attach images, fix formatting — basis: ~0.5h/item incl. image prep'
+    phase: P4 - SEO & content migration
+    capability: C4
+    scope_type: Build
+    role: Tech Lead
+    hours: 8
+    dependency: 7.2.extract
+    deliverable: ''
+    scales_with_count: 'YES'
+  - id: 7.2.review
+    story: '7.2'
+    workstream: Content migration
+    name: Visual check of every item, logos, rates
+    desc: 'Visual check of every item, logos, rates — basis: Before UAT'
+    phase: P4 - SEO & content migration
+    capability: C4
+    scope_type: Build
+    role: Tech Lead
+    hours: 4
+    dependency: 7.2.load
+    deliverable: ''
+    scales_with_count: 'YES'
+  - id: 8.1.e2e
+    story: '8.1'
+    workstream: Quality & security
+    name: 'Playwright: 7 groups of D p.26'
+    desc: 'Playwright: 7 groups of D p.26 — basis: AI-generated tests, then stabilise'
+    phase: P5 - QA, launch & handover
+    capability: XC
+    scope_type: Build
+    role: Tech Lead
+    hours: 10
+    dependency: 4.3, 5.2, 5.3, 6.2
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 8.1.fix
+    story: '8.1'
+    workstream: Quality & security
+    name: Fix defects found
+    desc: 'Fix defects found — basis: First full run'
+    phase: P5 - QA, launch & handover
+    capability: XC
+    scope_type: Build
+    role: Tech Lead
+    hours: 6
+    dependency: 8.1.e2e
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 8.2.authz
+    story: '8.2'
+    workstream: Quality & security
+    name: Role-by-role authorisation check, API exposure
+    desc: 'Role-by-role authorisation check, API exposure — basis: NFR-4; leads must not leak'
+    phase: P5 - QA, launch & handover
+    capability: XC
+    scope_type: Build
+    role: Tech Lead
+    hours: 3
+    dependency: '8.1'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 8.2.web
+    story: '8.2'
+    workstream: Quality & security
+    name: Headers, uploads, rich text, rate limits
+    desc: 'Headers, uploads, rich text, rate limits — basis: NFR-4'
+    phase: P5 - QA, launch & handover
+    capability: XC
+    scope_type: Build
+    role: Tech Lead
+    hours: 3
+    dependency: 8.2.authz
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 8.2.gdpr
+    story: '8.2'
+    workstream: Quality & security
+    name: Privacy notice wiring, retention procedure
+    desc: 'Privacy notice wiring, retention procedure — basis: NFR-5, Q-7'
+    phase: P5 - QA, launch & handover
+    capability: XC
+    scope_type: Build
+    role: Tech Lead
+    hours: 2
+    dependency: 8.2.web
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 8.3.perf
+    story: '8.3'
+    workstream: Quality & security
+    name: Lighthouse, image sizes, caching
+    desc: 'Lighthouse, image sizes, caching — basis: NFR-2'
+    phase: P5 - QA, launch & handover
+    capability: XC
+    scope_type: Build
+    role: Tech Lead
+    hours: 4
+    dependency: '8.1'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 9.1.vps
+    story: '9.1'
+    workstream: Launch & handover
+    name: VPS, docker compose prod, Cloudflare, TLS
+    desc: 'VPS, docker compose prod, Cloudflare, TLS — basis: TD-5'
+    phase: P5 - QA, launch & handover
+    capability: C5
+    scope_type: Build
+    role: Tech Lead
+    hours: 5
+    dependency: '2.1'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 9.1.backup
+    story: '9.1'
+    workstream: Launch & handover
+    name: Nightly pg_dump → R2 + restore test
+    desc: 'Nightly pg_dump → R2 + restore test — basis: NFR-3'
+    phase: P5 - QA, launch & handover
+    capability: C5
+    scope_type: Build
+    role: Tech Lead
+    hours: 4
+    dependency: 9.1.vps
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 9.1.mon
+    story: '9.1'
+    workstream: Launch & handover
+    name: Sentry, uptime alerts, deploy script
+    desc: 'Sentry, uptime alerts, deploy script — basis: NFR-11'
+    phase: P5 - QA, launch & handover
+    capability: C5
+    scope_type: Build
+    role: Tech Lead
+    hours: 3
+    dependency: 9.1.backup
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 9.2.fix
+    story: '9.2'
+    workstream: Launch & handover
+    name: Fix consolidated UAT feedback
+    desc: 'Fix consolidated UAT feedback — basis: One feedback round (A-8)'
+    phase: P5 - QA, launch & handover
+    capability: C5
+    scope_type: Build
+    role: Tech Lead
+    hours: 12
+    dependency: W2
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 9.2.retest
+    story: '9.2'
+    workstream: Launch & handover
+    name: Re-run e2e, confirm with customer
+    desc: 'Re-run e2e, confirm with customer — basis: Regression'
+    phase: P5 - QA, launch & handover
+    capability: C5
+    scope_type: Build
+    role: Tech Lead
+    hours: 2
+    dependency: 9.2.fix
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 9.3.cutover
+    story: '9.3'
+    workstream: Launch & handover
+    name: DNS cutover, smoke tests, redirects check
+    desc: 'DNS cutover, smoke tests, redirects check — basis: Q-9'
+    phase: P5 - QA, launch & handover
+    capability: C5
+    scope_type: Build
+    role: Tech Lead
+    hours: 4
+    dependency: '9.2'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 9.4.runbook
+    story: '9.4'
+    workstream: Launch & handover
+    name: 'Runbook: deploy, backup/restore, upgrade'
+    desc: 'Runbook: deploy, backup/restore, upgrade — basis: NFR-9'
+    phase: P5 - QA, launch & handover
+    capability: C5
+    scope_type: Build
+    role: Tech Lead
+    hours: 3
+    dependency: '9.3'
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 9.4.guide
+    story: '9.4'
+    workstream: Launch & handover
+    name: Admin user guide (VI) with screenshots
+    desc: 'Admin user guide (VI) with screenshots — basis: FR-52'
+    phase: P5 - QA, launch & handover
+    capability: C5
+    scope_type: Build
+    role: Tech Lead
+    hours: 5
+    dependency: 9.4.runbook
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 9.4.train
+    story: '9.4'
+    workstream: Launch & handover
+    name: 2 training sessions (content, leads)
+    desc: '2 training sessions (content, leads) — basis: FR-52'
+    phase: P5 - QA, launch & handover
+    capability: C5
+    scope_type: Build
+    role: Tech Lead
+    hours: 4
+    dependency: 9.4.guide
+    deliverable: ''
+    scales_with_count: 'NO'
+  - id: 10.1.status
+    story: '10.1'
+    workstream: Project coordination
+    name: Weekly status, demos, change control
+    desc: 'Weekly status, demos, change control — basis: ~1h/week over ~16 weeks of build'
+    phase: P5 - QA, launch & handover
+    capability: XC
+    scope_type: Build
+    role: Tech Lead
+    hours: 16
+    dependency: '1.1'
+    deliverable: ''
+    scales_with_count: 'NO'
+acceptance_criteria:
+  rows:
+  - ref: AC1
+    deliverable: Điều hướng & danh mục
+    criteria: Mở đủ 6 dòng tour; lọc kết hợp điểm đến, thời lượng, giá; xóa bộ lọc khi rỗng
+    evidence: Test e2e + demo
+    threshold: Pass
+    owner: Defavico
+  - ref: AC2
+    deliverable: Chi tiết tour & lịch trình
+    criteria: Sửa hoạt động theo ngày, đổi ảnh, xuất bản; trang khách đúng thứ tự
+    evidence: Test e2e
+    threshold: Pass
+    owner: Defavico
+  - ref: AC3
+    deliverable: Giá tour
+    criteria: Hai chế độ giá; nhãn giống nhau ở thẻ và trang chi tiết
+    evidence: Test e2e
+    threshold: Pass
+    owner: Defavico
+  - ref: AC4
+    deliverable: Tiếp nhận tư vấn
+    criteria: Form hợp lệ tạo hồ sơ TV mới, email khách + email kinh doanh
+    evidence: Test e2e + hộp thư
+    threshold: Pass
+    owner: Defavico
+  - ref: AC5
+    deliverable: Theo dõi & báo cáo
+    criteria: Lọc nhiều cột, đổi trạng thái, ghi chú, xuất Excel theo bộ lọc, khớp tổng số (không gồm ghim cột)
+    evidence: Demo
+    threshold: Pass
+    owner: Defavico
+  - ref: AC6
+    deliverable: Dịch vụ & đối tác
+    criteria: Sửa bảng giá thuê xe, logo đối tác; hiển thị đúng ở Dịch vụ và Giới thiệu
+    evidence: Demo
+    threshold: Pass
+    owner: Defavico
+  - ref: AC7
+    deliverable: Bài viết & phân quyền
+    criteria: Đăng bài có ảnh và SEO; bài liên quan; quyền đúng theo 3 vai trò
+    evidence: Test e2e
+    threshold: Pass
+    owner: Defavico
+  - ref: AC8
+    deliverable: Di động, máy tính bảng & 3 ngôn ngữ
+    criteria: Menu, bộ lọc, form không tràn màn hình; chuyển VI/EN/FR giữ đúng trang
+    evidence: Test e2e
+    threshold: Pass
+    owner: Defavico
+  notes:
+  - Nghiệm thu theo checklist trang 26 của tài liệu thiết kế, bổ sung AC8 cho 3 ngôn ngữ.
+dev_infra:
+  subtitle: Môi trường staging trong thời gian xây dựng (tham khảo, khách trả trực tiếp)
+  items:
+  - component: VPS staging Hetzner CX23 + IPv4
+    spec: 2 vCPU, 4 GB — €5,99/tháng (UNVERIFIED)
+    source: infra-cost.yaml
+    qty: 1
+    unit: server-month
+    monthly_unit: 181497
+  note: Quy đổi EUR→VND theo 30,300 [ASSUMPTION, tỷ giá tham khảo]. Không tính vào giá dự án.
+prod_infra:
+  subtitle: Chi phí vận hành hằng tháng mức tải dự kiến (khách trả trực tiếp)
+  items:
+  - component: VPS Hetzner CX33 + IPv4
+    spec: 4 vCPU, 8 GB — €8,99/tháng (UNVERIFIED)
+    source: infra-cost.yaml
+    qty: 1
+    unit: server-month
+    monthly_unit: 272397
+  - component: Cloudflare R2, DNS/CDN, Turnstile
+    spec: Trong gói miễn phí
+    source: infra-cost.yaml
+    qty: 1
+    unit: month
+    monthly_unit: 0
+  - component: Brevo email
+    spec: Gói miễn phí 300 email/ngày
+    source: infra-cost.yaml
+    qty: 1
+    unit: month
+    monthly_unit: 0
+  - component: Sentry + uptime
+    spec: Gói miễn phí
+    source: infra-cost.yaml
+    qty: 1
+    unit: month
+    monthly_unit: 0
+other_costs:
+  subtitle: Chi phí khác (chưa tính vào giá, chờ thống nhất)
+  bands:
+  - title: Bản quyền & dịch vụ tùy chọn
+    rows:
+    - item: Strapi Growth (lịch sử nội dung, preview, releases)
+      basis: ~$45/tháng nếu cần
+      qty_rate: 0
+      editable: true
+      months: 12
+      treatment: TBD
+    - item: Brevo Starter (nếu vượt 300 email/ngày)
+      basis: ~$9/tháng
+      qty_rate: 0
+      editable: true
+      months: 12
+      treatment: TBD
+  note: Giá USD theo nguồn web, cần xác minh trước khi đưa vào hợp đồng.
+sensitivity:
+  contingency_steps:
+  - 0
+  - 0.05
+  - 0.1
+  - 0.15
+  - 0.2
+  custom_blocks:
+  - title: B. Khoảng ước lượng (hệ số giờ 0,85 – 1,35)
+    rows:
+    - label: Thấp (x0,85, gồm dự phòng)
+      cells:
+      - f: ={BUILD}*0.85*(1+{PI:contingency_pct})
+        fmt: money
+    - label: Cao (x1,35, gồm dự phòng)
+      cells:
+      - f: ={BUILD}*1.35*(1+{PI:contingency_pct})
+        fmt: money
+  - title: C. AI không đạt tốc độ giả định (+25% giờ)
+    rows:
+    - label: Giá trị build +25%
+      cells:
+      - f: ={BUILD}*1.25
+        fmt: money
+  - title: D. Phạm vi bổ sung theo câu hỏi
+    rows:
+    - label: Nhập EN/FR cho 20 mục (+28 h, Q-2)
+      cells:
+      - f: =28*319149
+        fmt: money
+    - label: Thêm 6 tour (26 thay vì 20, +6 h, Q-1)
+      cells:
+      - f: =6*319149
+        fmt: money
+    - label: Admin tùy biến / ghim cột (+80 h, Q-4)
+      cells:
+      - f: =80*319149
+        fmt: money
+  note: Các block B–D là tham khảo, không cộng vào giá chính.
+payment_schedule:
+  milestones:
+  - n: 1
+    milestone: Ký hợp đồng
+    gate: Chốt phạm vi (Q-1, Q-2, Q-4)
+    pct: 0.2
+  - n: 2
+    milestone: CMS & mô hình nội dung sẵn sàng
+    gate: M2
+    pct: 0.15
+  - n: 3
+    milestone: Hoàn thành tính năng
+    gate: M3 — demo toàn bộ
+    pct: 0.3
+  - n: 4
+    milestone: Bắt đầu UAT
+    gate: M4
+    pct: 0.15
+  - n: 5
+    milestone: Go-live & bàn giao
+    gate: M5 + đào tạo
+    pct: 0.2
+  terms:
+  - term: Currency
+    value: VND
+    note: Có thể quy đổi EUR/USD theo tỷ giá ngày xuất hóa đơn
+  - term: Payment terms
+    value: ={PI:payment_terms}
+    note: ''
+total_cost_summary:
+  notes_build: Tổng giờ WBS x đơn giá Tech Lead
+  notes_contingency: Dự phòng theo Proposal_Inputs
+  notes_headline: Giá dự án một lần (DRAFT). Không gồm chi phí hạ tầng hằng tháng.
+  memos:
+  - label: Hạ tầng hằng tháng (tham khảo, khách trả)
+    formula: ={PRODINFRA_RATE}
+    note: ~€9/tháng mức dự kiến
+  notes:
+  - Mọi con số là DRAFT cho đến khi được duyệt.
+staffing:
+  weeks: 21
+  notes:
+  - Một Tech Lead part-time (20 h/tuần).

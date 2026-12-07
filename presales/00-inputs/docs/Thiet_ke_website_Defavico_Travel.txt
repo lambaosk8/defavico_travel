@@ -1,0 +1,1462 @@
+        THIẾT KẾ WEBSITE · GIAI ĐOẠN 1
+
+
+
+
+Defavico
+Travel
+Giao diện khách hàng
+và hệ thống quản trị tour.
+
+
+
+
+Hồ sơ thiết kế giao diện                 Mở mục lục →
+                                                        Bộ sưu tập hành trình châu Âu
+DEFAVICO TRAVEL              MỤC LỤC                                                                                                                                                MỤC LỤC      /   02
+
+
+
+
+Mục lục màn hình
+Chọn một tên màn hình để mở trang. Menu và một số nút chính trong bản thiết kế cũng có liên kết.
+
+
+
+   Giao diện khách hàng                                                            11 TRANG           Giao diện quản trị                                                                 12 TRANG
+
+
+
+Trang chủ Defavico Travel                                                                     03   Đăng nhập trang quản trị                                                                          14
+
+
+Danh mục và bộ lọc tour                                                                       04   Tổng quan yêu cầu tư vấn                                                                          15
+
+
+Trang chi tiết tour                                                                           05   Bảng theo dõi yêu cầu                                                                             16
+
+
+Lịch trình French Riviera                                                                     06   Cập nhật hồ sơ tư vấn                                                                             17
+
+
+Yêu cầu thiết kế tour và xác nhận                                                             07   Danh mục tour trong CMS                                                                           18
+
+
+Email xác nhận và thông báo nội bộ                                                            08   Nhập thông tin và xuất bản tour                                                                   19
+
+
+Dịch vụ hỗ trợ                                                                                09   Biên tập lịch trình từng ngày                                                                     20
+
+
+Cẩm nang du lịch châu Âu                                                                      10   Cấu hình giá và thư viện ảnh                                                                      21
+
+
+Chi tiết bài cẩm nang                                                                         11   Quản lý dịch vụ và bảng giá thuê xe                                                               22
+
+
+Giới thiệu và liên hệ                                                                         12   Quản lý đối tác và logo                                                                           23
+
+
+Trải nghiệm trên điện thoại                                                                   13   Biên tập cẩm nang và nội dung tìm kiếm                                                            24
+
+
+                                                                                                   Tài khoản nhân viên và phân quyền                                                                 25
+
+
+
+Đối chiếu chức năng khi nghiệm thu                                                            26   Tích hợp và bàn giao                                                                              27
+
+
+
+
+Hành trình minh họa                                                                                Phạm vi của bản thiết kế
+French Riviera lấy từ catalogue Defavico. Yêu cầu TV-042 nối biểu mẫu khách hàng với hồ sơ chăm    Họ tên, lịch hẹn, số liệu tư vấn và giá có ghi minh họa là dữ liệu mẫu. Các màn hình mô tả chức
+sóc của nhân viên.                                                                                 năng để duyệt trước khi phát triển.
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                                            02   /   27
+DEFAVICO TRAVEL              GIAO DIỆN KHÁCH HÀNG                                                                                                                           MỤC LỤC      /   03
+
+
+
+
+Trang chủ Defavico Travel
+Từ ảnh bìa, khách có thể khám phá hành trình hoặc chọn thẳng một trong sáu dòng tour.
+
+
+                                                                      Trang chủ     Tour châu Âu       Dịch vụ hỗ trợ       Cẩm nang       Giới thiệu        Liên hệ    Yêu cầu tư vấn
+
+
+
+      EUROPEAN TRAVEL COLLECTION
+
+
+
+
+      Châu Âu,
+      theo cách của bạn.
+      Thành lập tại Pháp từ năm 2018, Defavico Travel thiết kế hành
+      trình theo sở thích và ngân sách của bạn.
+
+         Khám phá các tour→
+
+
+
+
+      Chọn phong cách du lịch của bạn                                                                                                                        Khám phá cả 6 dòng tour →
+
+
+      Luxury Travel                                     ↗
+                                                              Private Tour                                              ↗
+                                                                                                                            Tour trọn gói                                            ↗
+      Dịch vụ cao cấp, trải nghiệm riêng                      Chuyến đi riêng cho gia đình, nhóm nhỏ                        Lịch trình và dịch vụ trọn gói
+
+
+      Tour hành hương                                   ↗
+                                                              Cruise                                                    ↗
+                                                                                                                            MICE & Business                                          ↗
+      Những điểm đến của đức tin                              Du thuyền đường biển, đường sông                              Hội họp, công tác và sự kiện
+
+
+
+
+   Điều hướng                                                                                    Nội dung thương hiệu
+   Menu Tour mở sáu dòng sản phẩm. Mỗi lựa chọn dẫn đến danh mục có sẵn bộ lọc                   Ảnh phong cảnh, lời giới thiệu và tên sáu dòng tour lấy từ catalogue Defavico Travel.
+   tương ứng.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                                    03   /   27
+DEFAVICO TRAVEL               GIAO DIỆN KHÁCH HÀNG                                                                                                                                                  MỤC LỤC      /   04
+
+
+
+
+Danh mục và bộ lọc tour
+Danh mục kết hợp dòng sản phẩm, điểm đến, thời lượng và mức giá trong một lần tìm.
+
+
+                                                                                     Trang chủ      Tour châu Âu         Dịch vụ hỗ trợ       Cẩm nang           Giới thiệu       Liên hệ       Yêu cầu tư vấn
+
+
+
+     Trang chủ / Tour châu Âu
+
+
+     Tìm hành trình châu Âu
+        Tất cả        Luxury Travel           Private Tour         Tour trọn gói     Tour hành hương            Cruise     MICE & Business
+
+
+          Tên tour                                      Điểm đến                                 Thời lượng                               Mức giá
+                                                                                         ⌄                                       ⌄                                            ⌄        Tìm hành trình →
+          Nhập từ khóa…                                 Tất cả điểm đến                          Tất cả thời lượng                        Tất cả mức giá
+
+
+
+
+        LUXURY TRAVEL                                                          TOUR TRỌN GÓI · EU003                                                LUXURY TRAVEL
+
+        French Riviera                                                         Pháp – Thụy Sĩ – Ý                                                   Only Spain
+        Nice · Monaco · Grasse · Cannes                                        Paris · Geneva · Zurich · Rome                                       Barcelona · Mallorca · Marbella · Seville
+
+        6 ngày                                  Báo giá theo yêu cầu           12 ngày                          Từ 75.000.000 đ/khách*              10 ngày                             Báo giá theo yêu cầu
+
+     * Giá giả định để minh họa cách hiển thị trên website.
+
+
+
+
+   Tra cứu                                                                                                        Hai cách hiển thị giá
+   Chọn bộ lọc và bấm Tìm hành trình. Nếu chưa có kết quả, màn hình cho phép xóa bộ                               Tour có giá tham khảo hiện số tiền và đơn vị. Tour thiết kế riêng hiện “Báo giá theo yêu
+   lọc để tìm lại.                                                                                                cầu”.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                                                            04   /   27
+DEFAVICO TRAVEL              GIAO DIỆN KHÁCH HÀNG                                                                                                                      MỤC LỤC      /   05
+
+
+
+
+Trang chi tiết tour
+French Riviera minh họa cách trình bày bộ ảnh, điểm đến, thời lượng và yêu cầu báo giá.
+
+
+                                                                        Trang chủ   Tour châu Âu     Dịch vụ hỗ trợ       Cẩm nang          Giới thiệu   Liên hệ   Yêu cầu tư vấn
+
+
+
+     Trang chủ / Luxury Travel / French Riviera
+
+                                                                                                            LUXURY TRAVEL
+
+
+
+                                                                                                            French Riviera
+                                                                                                            Heritage & Prestige Journey
+                                                                                                            Khám phá miền duyên hải qua những chuyến du thuyền
+                                                                                                            riêng, nghệ thuật chế tác nước hoa và ẩm thực địa phương.
+
+                                                                                                            Thời lượng           Điểm đến
+                                                                                                            6 ngày               Pháp, Monaco
+
+                                                                                                            Chi phí hành trình
+
+                                                                                                            Báo giá theo yêu cầu
+                                                                                           ‹ 1/2 ›
+
+                                                                                                               Yêu cầu tư vấn tour →
+                Du thuyền riêng               Không gian nghỉ dưỡng
+
+
+
+
+     Tổng quan         Lịch trình 6 ngày ↓          Khách sạn đề xuất
+
+
+
+
+   Khám phá tour                                                                               Yêu cầu tư vấn
+   Chọn ảnh thu nhỏ để đổi ảnh lớn. Các mục bên dưới đưa khách đến lịch trình và khách         Nút tư vấn mang theo tên tour và dòng sản phẩm sang biểu mẫu, giúp khách tránh
+   sạn đề xuất.                                                                                nhập lại.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                               05   /   27
+DEFAVICO TRAVEL              GIAO DIỆN KHÁCH HÀNG                                                                                                                     MỤC LỤC      /   06
+
+
+
+
+Lịch trình French Riviera
+Sáu ngày trong catalogue được trình bày theo đúng thứ tự, từ lúc đón khách đến lúc ra sân bay.
+
+
+                                                                      Trang chủ     Tour châu Âu     Dịch vụ hỗ trợ      Cẩm nang      Giới thiệu    Liên hệ     Yêu cầu tư vấn
+
+
+
+     Luxury Travel / French Riviera / Lịch trình
+
+
+                                                                Lịch trình từng ngày                                                                       6 ngày · Pháp, Monaco
+
+
+                                                                 01    Nice – Monaco
+                                                                       Đón tại sân bay Nice, nhận phòng ở Monte-Carlo và dùng bữa tại Le Louis XV.
+
+
+                                                                 02    Monaco
+                                                                       Thăm cung điện, vườn hồng và bộ sưu tập xe. Dùng bữa trên du thuyền lúc hoàng hôn.
+
+
+                                                                 03    Grasse – Cannes – Îles de Lérins
+                                                                       Sáng tạo hương thơm tại Fragonard và ngắm Riviera bằng trực thăng.
+
+         LUXURY TRAVEL
+                                                                 04    Saint-Jeannet
+
+         French Riviera                                                Đi chợ cùng đầu bếp, thử vang và tự phối trộn tại Domaine des Hautes Collines.
+
+
+                                                                 05    Nice & Villa Ephrussi
+         Khách sạn đề xuất                                             Dạo phố cổ, chợ hoa Nice và tham quan Villa Ephrussi de Rothschild.
+
+         Hôtel Hermitage Monte-Carlo
+         Hôtel Le Negresco                                       06    Nice – Khởi hành
+                                                                       Dùng bữa sáng, di chuyển bằng xe riêng ra sân bay và làm thủ tục khởi hành.
+
+
+
+
+   Theo dõi từng ngày                                                                          Cập nhật lịch trình
+   Mỗi mốc gồm số ngày, điểm dừng và hoạt động chính. Trên điện thoại, khách cuộn              Nội dung và ảnh mỗi ngày lấy từ tab Lịch trình trong quản trị. Khách thấy bản tour đã
+   theo một trục dọc.                                                                          xuất bản.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                             06    /   27
+DEFAVICO TRAVEL              GIAO DIỆN KHÁCH HÀNG                                                                                                                                MỤC LỤC      /   07
+
+
+
+
+Yêu cầu thiết kế tour và xác nhận
+Hai trạng thái của cùng một yêu cầu, từ khi nhập thông tin đến khi nhận mã xác nhận.
+
+
+                                                                              Trang chủ     Tour châu Âu     Dịch vụ hỗ trợ     Cẩm nang     Giới thiệu     Liên hệ          Yêu cầu tư vấn
+
+
+
+     French Riviera / Yêu cầu tư vấn
+
+
+     Thiết kế chuyến đi của bạn
+     Chia sẻ dự định để Defavico Travel tư vấn lịch trình và dịch vụ phù hợp.                                                               SAU KHI GỬI THÀNH CÔNG
+
+     Họ và tên *                                              Email *
+
+       An Trần                                                  an.tran@example.com                                                                       ✓
+     Điện thoại                                               Dòng tour *
+                                                                                                                                           Đã nhận yêu cầu
+       Nhập số liên hệ                                          Luxury Travel                                  ⌄
+                                                                                                                                               của bạn
+     Điểm đến *                                               Ngày đi dự kiến                                                       Cảm ơn An Trần. Chuyên viên Defavico Travel
+                                                                                                                                        sẽ liên hệ để trao đổi về hành trình.
+       Pháp, Monaco                                             15/06/2027                                     ⌄
+
+     Số khách *                                               Yêu cầu riêng                                                         Mã yêu cầu                                TV-042
+                                                                                                                                    Hành trình                        French Riviera
+       4 người                                          ⌄       Khách sạn 5 sao, xe riêng
+                                                                                                                                    Ngày dự kiến                         15/06/2027
+
+
+                                                                                                                                            Email xác nhận sẽ được gửi đến
+     * Thông tin cần điền                                                                 Gửi yêu cầu tư vấn →                                an.tran@example.com.
+
+
+
+
+   Kiểm tra biểu mẫu                                                                                   Bàn giao cho kinh doanh
+   Giữ lại dữ liệu khi có lỗi. Ví dụ, dưới ô Email hiện “Vui lòng nhập địa chỉ email hợp lệ”. Số       Sau khi ghi nhận, hệ thống tạo yêu cầu Mới tiếp nhận, gửi email xác nhận cho khách và
+   khách phải từ 1 trở lên.                                                                            email báo cho kinh doanh.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                                         07   /   27
+DEFAVICO TRAVEL               GIAO DIỆN KHÁCH HÀNG                                                                                                                           MỤC LỤC         /   08
+
+
+
+
+Email xác nhận và thông báo nội bộ
+Cùng một mã TV-042 giúp khách hàng và nhân viên đối chiếu đúng yêu cầu trong quá trình trao đổi.
+
+
+    EMAIL GỬI KHÁCH HÀNG                                                                            EMAIL GỬI NHÂN VIÊN KINH DOANH
+
+
+             [TV-042] Xác nhận yêu cầu tư vấn French Riviera                                10:12          [TV-042] Có yêu cầu tư vấn mới từ website                                 10:12
+        D                                                                              22/11/2026
+                                                                                                      D                                                                         22/11/2026
+             Defavico Travel <tuvan@example.com>                                                           Defavico Travel <tuvan@example.com>
+             Đến An Trần <an.tran@example.com>                                                             Đến Kinh doanh <kinhdoanh@example.com>
+
+
+
+                                                                                                      DEFAVICO TRAVEL                                               Thông báo kinh doanh
+
+
+
+
+        Đã nhận yêu cầu tư vấn                                                                        Yêu cầu thiết kế tour mới
+        French Riviera                                                                                 Mới tiếp nhận
+
+
+        Chào An Trần,                                                                                 Website vừa ghi nhận yêu cầu TV-042. Vui lòng mở hồ sơ để liên hệ và ghi nhận
+                                                                                                      kết quả tư vấn.
+        Cảm ơn bạn đã chia sẻ dự định của mình. Defavico Travel sẽ liên hệ để tư vấn
+        chương trình theo nhu cầu của bạn.
+                                                                                                       Khách hàng               An Trần · an.tran@example.com
+
+          Mã yêu cầu             TV-042                                                                Hành trình               French Riviera · Luxury Travel
+
+          Hành trình             French Riviera · Luxury Travel                                        Khởi hành dự kiến        15/06/2027 · 4 khách
+
+          Khởi hành dự kiến      15/06/2027 · 4 khách                                                  Mong muốn                Khách sạn 5 sao, xe riêng
+
+          Mong muốn              Khách sạn 5 sao, xe riêng
+
+                                                                                                          Mở hồ sơ TV-042 →
+        Muốn bổ sung thông tin? Bạn có thể trả lời email này và giữ mã TV-042 trong tiêu đề.
+                                                                                                      Đăng nhập bằng tài khoản có quyền xử lý yêu cầu.
+        Đội ngũ Defavico Travel
+
+
+
+
+   Email cho khách                                                                                    Email cho kinh doanh
+   Gửi đến địa chỉ khách khai trong biểu mẫu, kèm lịch trình quan tâm, ngày đi và số                  Gửi đến hộp thư phụ trách. Liên kết mở đúng hồ sơ sau khi hệ thống kiểm tra đăng
+   khách đã ghi nhận.                                                                                 nhập và quyền truy cập.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                                      08     /   27
+DEFAVICO TRAVEL              GIAO DIỆN KHÁCH HÀNG                                                                                                                         MỤC LỤC       /   09
+
+
+
+
+Dịch vụ hỗ trợ
+Khách có thể chọn một dịch vụ riêng lẻ và gửi nhu cầu cho Defavico.
+
+
+                                                                        Trang chủ        Tour châu Âu     Dịch vụ hỗ trợ     Cẩm nang      Giới thiệu    Liên hệ      Yêu cầu tư vấn
+
+
+
+
+                                                                                               CHUẨN BỊ CHUYẾN ĐI
+
+
+                                                                                               Bạn cần hỗ trợ điều gì?
+                                                                                               Hỗ trợ visa
+                                                                                                                                                                                   ↗
+                                                                                               Trao đổi về điểm đến, lịch trình và hồ sơ cần chuẩn bị.
+
+
+                                                                                               Miễn thị thực
+                                                                                                                                                                                   ↗
+                                                                                               Gửi thông tin chuyến đi để được tư vấn theo trường hợp.
+
+
+                                                                                               Chuyển đổi bằng lái quốc tế
+          DEFAVICO TRAVEL
+                                                                                                                                                                                   ↗
+                                                                                               Trao đổi về nhu cầu sử dụng bằng lái ở nước ngoài.
+
+
+          Dịch vụ hỗ trợ                                                                       Thuê xe du lịch VIP
+                                                                                               Xe từ 8 đến 52 chỗ, theo tuyến đường và quy mô đoàn.
+                                                                                                                                                                                   ↗
+
+          tại châu Âu                                                                          Vé tham quan
+                                                                                                                                                                                   ↗
+                                                                                               Gửi điểm tham quan, ngày dự kiến và số lượng khách.
+          Từ giấy tờ trước chuyến đi đến phương tiện
+          và vé tham quan tại điểm đến.
+                                                                                                 Yêu cầu tư vấn dịch vụ       →
+
+
+
+   Khách chọn dịch vụ                                                                               Nhân viên cập nhật
+   Mở nội dung chi tiết, xem bảng giá nếu có và gửi yêu cầu cho loại dịch vụ đang xem.              Mục Dịch vụ & đối tác quản lý nội dung dịch vụ, bảng giá thuê xe và vé tham quan.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                                  09    /   27
+DEFAVICO TRAVEL              GIAO DIỆN KHÁCH HÀNG                                                                                                                          MỤC LỤC     /   10
+
+
+
+
+Cẩm nang du lịch châu Âu
+Danh sách bài viết cho phép khách tìm ý tưởng theo điểm đến, trải nghiệm và chủ đề chuẩn bị chuyến đi.
+
+
+                                                                     Trang chủ       Tour châu Âu     Dịch vụ hỗ trợ        Cẩm nang     Giới thiệu     Liên hệ       Yêu cầu tư vấn
+
+
+
+
+     CẨM NANG DU LỊCH
+                                                                                                                       Tất cả   Điểm đến       Trải nghiệm        Chuẩn bị chuyến đi
+
+     Góc nhìn châu Âu
+                                                                                                                                       TRẢI NGHIỆM
+
+                                                                                                                                       Ngắm Monaco từ du
+                                                                                                                                       thuyền
+                                                                                                                                       Đọc bài viết →
+
+
+                                                                                                                                       ĐIỂM ĐẾN
+
+                                                                                                                                       Khám phá Venice từ mặt
+                                                                                                                                       nước
+          TRẢI NGHIỆM
+                                                                                                                                       Đọc bài viết →
+
+          Một ngày dạo bước
+          ven sông Seine
+                                                                                                                                       CHUẨN BỊ CHUYẾN ĐI
+
+                                                                                                                                       Lên lịch trình qua miền
+          Đọc bài viết →                                                                                                               Alps
+                                                                                                                                       Đọc bài viết →
+
+
+
+
+   Tìm bài theo chủ đề                                                                          Nội dung biên tập
+   Chọn một chủ đề để thu hẹp danh sách. Chạm vào ảnh hoặc tiêu đề để mở bài viết.              Ảnh đại diện, tiêu đề, chủ đề và phần giới thiệu lấy từ mục Cẩm nang của trang quản trị.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                                  10   /   27
+DEFAVICO TRAVEL              GIAO DIỆN KHÁCH HÀNG                                                                                                                    MỤC LỤC     /   11
+
+
+
+
+Chi tiết bài cẩm nang
+Bài viết kết hợp ảnh lớn, nội dung dễ đọc và các gợi ý để khách tiếp tục khám phá.
+
+
+                                                                       Trang chủ     Tour châu Âu     Dịch vụ hỗ trợ     Cẩm nang     Giới thiệu   Liên hệ      Yêu cầu tư vấn
+
+
+
+
+          CẨM NANG       /   TRẢI NGHIỆM
+
+
+
+
+          Một ngày dạo bước
+          ven sông Seine
+
+          Giữa những buổi tham quan, hãy dành một khoảng trống cho Paris. Từ                                           BÀI VIẾT LIÊN QUAN
+
+          Trocadéro, bạn có thể bắt đầu bằng một đoạn đi bộ, rồi ngắm thành phố
+          từ mặt nước.                                                                                                                Ngắm Monaco từ du thuyền ↗
+
+
+          Từ Trocadéro đến bờ sông                                                                                                    Khám phá Venice từ mặt nước
+          Dừng chân ở Trocadéro để nhìn tháp Eiﬀel từ bên kia sông. Nếu đi cùng gia đình, hãy chọn                                    ↗
+          một điểm hẹn bên bờ Seine trước khi tản bộ và chụp ảnh.
+
+
+
+
+   Trang bài viết                                                                               Bài liên quan & tìm kiếm
+   Từ ảnh bìa đến các đề mục, ảnh nội dung và đoạn văn, bố cục hiển thị theo nội dung           Khách mở các bài cùng chủ đề. Tiêu đề SEO và mô tả của từng bài được nhập tại trang
+   nhân viên đã soạn.                                                                           quản trị.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                            11   /   27
+DEFAVICO TRAVEL              GIAO DIỆN KHÁCH HÀNG                                                                                                                       MỤC LỤC     /   12
+
+
+
+
+Giới thiệu và liên hệ
+Thông tin doanh nghiệp, đối tác và văn phòng đặt cạnh biểu mẫu để khách chọn cách liên hệ thuận tiện.
+
+
+                                                                         Trang chủ     Tour châu Âu     Dịch vụ hỗ trợ      Cẩm nang    Giới thiệu    Liên hệ      Yêu cầu tư vấn
+
+
+
+
+                                                                                                              LIÊN HỆ
+
+
+
+         VỀ DEFAVICO TRAVEL
+                                                                                                              Gửi lời nhắn
+                                                                                                              info@defavico-travel.com · +33 (0)1 56 30 93 16
+         Từ Pháp, đồng hành
+         cùng bạn khắp châu Âu.
+                                                                                                              Họ và tên *
+
+                                                                                                                Nhập họ và tên
+
+     Thành lập tại Pháp năm 2018, Defavico Travel tổ chức tour và dịch vụ mặt đất trên                        Email *
+     toàn châu Âu. Mỗi hành trình được thiết kế theo nhu cầu, phong cách và ngân sách
+     của khách hàng.                                                                                            Địa chỉ email nhận phản hồi
+
+
+     Đối tác lưu trú & vận chuyển                                                                             Nội dung liên hệ *
+
+     Mạng lưới khách sạn, đơn vị vận chuyển và dịch vụ xe riêng đồng hành cùng khách tại điểm                   Bạn muốn trao đổi điều gì với Defavico?
+     đến.
+
+                                 VĂN PHÒNG TẠI PHÁP
+
+                                 2 Rue de l’Abreuvoir, 94150 Rungis
+                                                                                                                 Gửi liên hệ       →
+                                 Mở Google Maps ↗
+
+
+
+
+   Thông tin văn phòng                                                                            Đối tác và liên hệ
+   Địa chỉ, điện thoại và email theo trang 33 của catalogue. Khung bản đồ minh họa vị trí         Logo đối tác lấy từ danh sách đã duyệt. Biểu mẫu kiểm tra các trường bắt buộc trước
+   nhúng Google Maps.                                                                             khi ghi nhận lời nhắn.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                               12   /   27
+DEFAVICO TRAVEL              GIAO DIỆN KHÁCH HÀNG                                                                                                                         MỤC LỤC    /   13
+
+
+
+
+Trải nghiệm trên điện thoại
+Khách lọc tour, đọc lịch trình và gửi yêu cầu tư vấn bằng một tay.
+
+
+
+
+                                                       ☰                                                   ☰                                                          ☰
+
+                          KHÁM PHÁ TOUR                                                                                        FRENCH RIVIERA
+
+
+                          Bộ lọc                                                                                               Yêu cầu tư vấn
+                          Dòng tour                                                                                            Thông tin liên hệ
+
+                            Luxury Travel              ⌄                                                                         Họ và tên
+
+                          Điểm đến                                                                                               Email
+                                                                       LUXURY TRAVEL
+                            Pháp                       ⌄
+                                                                       French Riviera                                            Số điện thoại
+                          Thời lượng                                   6 ngày · Pháp và Monaco
+                                                                                                                               Thông tin chuyến đi
+                            1–5 ngày     6–10 ngày
+                                                                       Lịch trình từng ngày                                      Luxury Travel                        ⌄
+                          Mức giá
+                                                                        01   Nice – Monaco
+                                                                                                                                 Pháp và Monaco                       ⌄
+                            Tất cả mức giá             ⌄
+                                                                        02   Monaco                                            Ngày đi, số khách và yêu cầu riêng ↓
+                          Xóa bộ lọc
+                                                                        03   Grasse – Cannes – Lérins
+
+
+
+
+                                       Xem kết quả →                              Yêu cầu tư vấn →                                           Gửi yêu cầu →
+
+
+
+                                       Chọn tiêu chí                         Xem tour và lịch trình                                          Gửi nhu cầu
+
+
+
+
+   Điện thoại                                                                                     Máy tính bảng
+   Menu thu gọn. Bộ lọc mở thành bảng riêng. Các trường biểu mẫu xếp một cột và hành              Danh sách tour chuyển còn hai cột. Ảnh và lịch trình co theo chiều rộng, biểu mẫu giữ
+   động chính nằm trong tầm tay.                                                                  nguyên dữ liệu đã nhập.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                                13   /   27
+DEFAVICO TRAVEL              GIAO DIỆN QUẢN TRỊ                                                                                                                   MỤC LỤC     /   14
+
+
+
+
+Đăng nhập trang quản trị
+Nhân viên dùng tài khoản nội bộ. Sau khi đăng nhập, hệ thống mở các chức năng theo vai trò được cấp.
+
+
+
+
+                                                                                                       Đăng nhập
+                                                                                                       Dùng tài khoản nhân viên Defavico Travel.
+
+
+                                                                                                       Email công việc
+
+                                                                                                         Nhập địa chỉ email
+
+
+                                                                                                       Mật khẩu
+
+                                                                                                         Nhập mật khẩu
+
+       DEFAVICO TRAVEL
+
+
+
+
+       Quản trị nội dung
+                                                                                                                              Đăng nhập
+
+
+
+       và tư vấn tour.
+
+   Quyền truy cập                                                                          Trạng thái phiên đăng nhập
+   Admin quản lý tài khoản và gán vai trò. Nhân viên chỉ thấy các mục trong phạm vi công   Sai thông tin đăng nhập, hệ thống hiển thị thông báo để nhập lại. Khi phiên hết hạn,
+   việc của mình.                                                                          nhân viên đăng nhập lại để tiếp tục.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                         14   /   27
+DEFAVICO TRAVEL              GIAO DIỆN QUẢN TRỊ                                                                                                                              MỤC LỤC          /   15
+
+
+
+
+Tổng quan yêu cầu tư vấn
+Nhân viên xem lượng yêu cầu theo ngày, theo tuần và dòng tour được khách quan tâm nhiều nhất.
+
+
+
+    D      DEFAVICO
+           Trang quản trị
+                                           Quản trị / Tổng quan                                                                                                            QT Quản trị viên
+
+
+
+
+   KINH DOANH                              Tổng quan tư vấn                                                                                                              16 – 22/11/2026
+                                           Chủ nhật, 22/11/2026
+        Tổng quan
+
+
+        Yêu cầu tư vấn                       Tiếp nhận hôm nay                           Tiếp nhận trong tuần                            Dòng tour được quan tâm nhất
+
+
+   NỘI DUNG                                  6                                           32                                              Private Tour
+                                             Yêu cầu gửi ngày 22/11                      Từ 16/11 đến 22/11                              11 trên 32 yêu cầu trong tuần
+        Tour & lịch trình
+
+
+        Dịch vụ & đối tác
+                                              Yêu cầu theo ngày                                                                 Mức quan tâm theo dòng tour
+                                              Số yêu cầu tư vấn đã tiếp nhận                                                    Số yêu cầu trong tuần
+        Cẩm nang
+                                                   8                                                                            Private Tour                                          11
+   HỆ THỐNG                                                       6                                             6               Luxury Travel                                             8
+                                                   6                                5                 5
+        Tài khoản                                                              4                                                Tour trọn gói                                             6
+                                                   4   3                                    3                                   Tour hành hương                                           4
+
+                                                   2                                                                            Cruise                                                    2
+
+                                                                                                                                MICE & Business                                           1
+                                                   0
+                                                       T2         T3           T4   T5     T6         T7       CN
+
+
+
+       Quản trị nội bộ
+
+
+
+   Cách tính                                                                                         Đọc biểu đồ
+   Mỗi yêu cầu gửi thành công được tính một lần theo ngày tiếp nhận, kể cả khi trạng thái            Hai biểu đồ dùng cùng kỳ báo cáo. Số liệu hiển thị là dữ liệu minh họa cho đội kinh
+   chăm sóc thay đổi.                                                                                doanh.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                                     15       /   27
+DEFAVICO TRAVEL              GIAO DIỆN QUẢN TRỊ                                                                                                                                 MỤC LỤC           /   16
+
+
+
+
+Bảng theo dõi yêu cầu
+Bảng AG Grid cho phép lọc theo nhiều trường, sắp xếp ngày nhận, ghim cột và xuất dữ liệu ra Excel.
+
+
+
+    D      DEFAVICO
+           Trang quản trị
+                                           Quản trị / Yêu cầu tư vấn                                                                                                          QT Quản trị viên
+
+
+
+
+   KINH DOANH                              Yêu cầu tư vấn                                                                                                  Cấu hình cột          Xuất Excel
+                                           Theo dõi các yêu cầu gửi từ website.
+        Tổng quan
+
+
+        Yêu cầu tư vấn                             Tìm theo mã hoặc tên khách        Lọc đa cột                                                                                 Ghim cột mã
+
+
+   NỘI DUNG                                  Mã yêu cầu         Khách hàng             Dòng tour               Điểm đến / Tour          Tiếp nhận ↓           Trạng thái
+
+        Tour & lịch trình                    Tìm mã…                Tìm tên…            Tất cả                  Tìm điểm đến…            Chọn ngày             Tất cả
+
+
+        Dịch vụ & đối tác                    TV-042                 AT An Trần         Luxury Travel           French Riviera           22/11 · 10:12           Mới tiếp nhận
+
+
+        Cẩm nang                             TV-041                 LN Linh Nguyễn     Private Tour            Pháp                     22/11 · 09:45           Đang tư vấn
+
+
+   HỆ THỐNG                                  TV-040                 QL Quân Lê         Tour hành hương         Lourdes – Vatican        22/11 · 09:30           Đang tư vấn
+
+        Tài khoản
+                                             TV-039                 MP Mai Phạm        MICE & Business         Paris                    21/11 · 16:05           Đã chốt
+
+
+                                             TV-038                 HĐ Hà Đỗ           Cruise                  Địa Trung Hải            21/11 · 15:40           Hủy
+
+
+                                             TV-037                 MV Minh Võ         Tour trọn gói           Bắc Âu                   21/11 · 14:20           Mới tiếp nhận
+
+
+                                             1–6 trong 32 yêu cầu                                                                                                          Trang 1 / 6   ‹    ›
+       Quản trị nội bộ
+
+
+
+   Tra cứu                                                                                               Xử lý kết quả
+   Kết hợp dòng tour, thời gian và trạng thái. Nhấn tiêu đề cột để đổi chiều sắp xếp, mở                 Chọn một dòng để xem nhu cầu và ghi chú. Nút Xuất Excel dùng danh sách sau khi lọc.
+   cấu hình cột để ghim hoặc bỏ ghim.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                                         16       /   27
+DEFAVICO TRAVEL              GIAO DIỆN QUẢN TRỊ                                                                                                                              MỤC LỤC      /   17
+
+
+
+
+Cập nhật hồ sơ tư vấn
+Hồ sơ TV-042 minh họa bước tiếp theo sau khi nhân viên liên hệ với khách.
+
+
+
+    D      DEFAVICO
+           Trang quản trị
+                                           Quản trị / Yêu cầu tư vấn                                                                                                       QT Quản trị viên
+
+
+
+
+   KINH DOANH                              Hồ sơ TV-042                                                                                                                       Danh sách
+                                           Yêu cầu tư vấn / Chi tiết yêu cầu
+        Tổng quan
+
+
+        Yêu cầu tư vấn                                  An Trần                              Chăm sóc khách hàng                                                           Đang tư vấn
+                                                   AT
+                                                        an.tran@example.com                  Trạng thái tư vấn                       Ghi chú mới
+   NỘI DUNG
+                                                                                              Đang tư vấn                              Nhập nội dung trao đổi tiếp theo…
+        Tour & lịch trình                     Dòng tour                  Điểm đến / Tour
+                                              Luxury Travel              French Riviera
+        Dịch vụ & đối tác                                                                                                                                             Lưu cập nhật
+                                              Khởi hành dự kiến          Quy mô đoàn
+
+        Cẩm nang
+                                              15/06/2027                 4 khách
+                                                                                             Lịch sử tư vấn
+                                              Yêu cầu riêng
+   HỆ THỐNG                                                                                     22/11/2026 · 10:35 / Hà Nguyễn
+                                              Khách sạn 5 sao, xe riêng
+                                                                                                Đã chuyển sang Đang tư vấn
+        Tài khoản
+                                                                                                Đã liên hệ với khách để xác nhận nhu cầu xe riêng.
+
+                                                                                                22/11/2026 · 10:12 / Website
+                                                                                                Tiếp nhận từ form thiết kế tour
+
+
+
+
+       Quản trị nội bộ
+
+
+
+   Thông tin đi cùng yêu cầu                                                                     Lịch sử chăm sóc
+   Mã yêu cầu liên kết thông tin liên hệ với dòng tour, điểm đến, ngày đi, số khách và yêu       Mỗi lần lưu ghi thêm thời điểm, người xử lý, trạng thái và ghi chú. Nhân viên đọc lại các
+   cầu riêng do khách khai.                                                                      lần trao đổi theo thứ tự thời gian.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                                     17   /   27
+DEFAVICO TRAVEL              GIAO DIỆN QUẢN TRỊ                                                                                                                                  MỤC LỤC         /   18
+
+
+
+
+Danh mục tour trong CMS
+Người phụ trách nội dung tìm, thêm, sửa hoặc xóa tour trong danh mục dùng cho website khách hàng.
+
+
+
+    D      DEFAVICO
+           Trang quản trị
+                                           Quản trị / Tour & lịch trình                                                                                                        QT Quản trị viên
+
+
+
+
+   KINH DOANH                              Danh mục tour                                                                                                                           Thêm tour
+                                           Quản lý nội dung của sáu dòng sản phẩm.
+        Tổng quan
+
+                                                   Tìm tour, điểm đến…                  Tất cả dòng tour                                                                       4 tour minh họa
+        Yêu cầu tư vấn
+
+   NỘI DUNG                                  Tên tour / Điểm đến                                Dòng tour                   Thời lượng        Chế độ giá                      Thao tác
+
+
+        Tour & lịch trình                              French Riviera
+                                                                                                Luxury Travel               6 ngày            Báo giá theo yêu cầu
+                                                       Nice · Monaco · Cannes
+        Dịch vụ & đối tác
+                                                       Only Spain
+                                                                                                Luxury Travel               10 ngày           Báo giá theo yêu cầu
+        Cẩm nang                                       Barcelona · Mallorca · Seville
+
+
+   HỆ THỐNG                                            Về bên Đức Mẹ Lộ Đức
+                                                                                                Tour hành hương             13 ngày           Báo giá theo yêu cầu
+                                                       Pháp · Monaco · Ý · Vatican
+        Tài khoản
+
+                                                       Pháp – Thụy Sĩ – Ý
+                                                                                                Tour trọn gói               12 ngày           Giá tham khảo
+                                                       EU003 · Paris · Geneva · Rome
+
+
+                                             Hiển thị 4 tour                                                                                                                       Trang 1 / 1
+
+
+
+
+       Quản trị nội bộ
+
+
+
+   Thêm và sửa tour                                                                                         Xóa tour
+   Nhập tên, mô tả, dòng sản phẩm, điểm đến và thời lượng ở tab Thông tin chung. Các                        Hộp xác nhận nêu tên tour trước khi xóa. Các dòng tour và chế độ giá trong hình minh
+   tab còn lại quản lý lịch trình, giá và hình ảnh.                                                         họa cách trình bày danh mục.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                                         18      /   27
+DEFAVICO TRAVEL              GIAO DIỆN QUẢN TRỊ                                                                                                                                MỤC LỤC      /   19
+
+
+
+
+Nhập thông tin và xuất bản tour
+Biên tập viên chọn dòng sản phẩm, điền thông tin cơ bản và xem trước thẻ tour trước khi xuất bản.
+
+
+
+    D      DEFAVICO
+           Trang quản trị
+                                           Quản trị / Tour & lịch trình                                                                                                      QT Quản trị viên
+
+
+
+
+   KINH DOANH                              French Riviera                                                                                      Xem trước        Lưu nháp         Xuất bản
+                                           Tour & lịch trình / Thông tin chung
+        Tổng quan
+
+                                              Thông tin chung       Lịch trình từng ngày   Bảng giá   Thư viện ảnh
+        Yêu cầu tư vấn
+
+                                              Tên tour
+   NỘI DUNG                                                                                                                        Xem trước thẻ tour                         Bản nháp
+                                                   French Riviera
+        Tour & lịch trình
+                                              Dòng sản phẩm                        Điểm đến
+        Dịch vụ & đối tác
+                                                   Luxury Travel                    Pháp · Monaco
+
+        Cẩm nang                              Tên hành trình                                            Thời lượng
+
+
+   HỆ THỐNG
+                                                   Heritage & Prestige Journey                           6 ngày
+
+                                              Giới thiệu ngắn                                                                      LUXURY TRAVEL
+        Tài khoản
+                                                   Khám phá vùng Riviera qua những khách sạn biểu tượng, du thuyền riêng và        French Riviera
+                                                   trải nghiệm ẩm thực Địa Trung Hải.                                              Pháp · Monaco / 6 ngày
+
+                                                                                                                                   Báo giá theo yêu cầu
+
+
+
+
+       Quản trị nội bộ
+
+
+
+   Phân loại                                                                                              Duyệt nội dung
+   Chọn một trong sáu dòng sản phẩm để tour xuất hiện đúng nhóm khi khách lọc danh                        Đề xuất hai thao tác riêng. Lưu nháp giữ bản đang biên tập trong CMS. Xuất bản đưa
+   mục. Tên tour, điểm đến và thời lượng dùng chung cho thẻ và trang chi tiết.                            nội dung đã duyệt lên website khách hàng.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                                       19   /   27
+DEFAVICO TRAVEL              GIAO DIỆN QUẢN TRỊ                                                                                                                                    MỤC LỤC        /   20
+
+
+
+
+Biên tập lịch trình từng ngày
+Trong tour French Riviera, nhân viên chọn từng ngày để sửa điểm dừng, hoạt động và ảnh minh họa.
+
+
+
+    D      DEFAVICO
+           Trang quản trị
+                                           Quản trị / Tour & lịch trình                                                                                                          QT Quản trị viên
+
+
+
+
+   KINH DOANH                              French Riviera                                                                                                                        Lưu thay đổi
+                                           Tour & lịch trình / Chỉnh sửa tour
+        Tổng quan
+
+                                              Thông tin chung        Lịch trình từng ngày   Bảng giá     Thư viện ảnh
+        Yêu cầu tư vấn
+
+   NỘI DUNG
+                                             Hành trình 6 ngày                                         Chi tiết ngày 02                                                              Ngày 2 / 6
+
+                                                                                                       Tiêu đề ngày
+        Tour & lịch trình                      01    Nice – Monaco
+                                                                                                        Monaco
+                                               02    Monaco
+        Dịch vụ & đối tác
+                                                                                                       Hoạt động chính
+                                               03    Grasse – Cannes – Lérins
+        Cẩm nang                                                                                        Tham quan cung điện, nhà thờ, vườn hồng và bộ sưu tập xe của Hoàng thân. Đi du
+                                               04    Saint-Jeannet                                      thuyền riêng lúc hoàng hôn, dùng bữa trên tàu.
+   HỆ THỐNG
+
+                                               05    Nice & Villa Ephrussi                                               Hình minh họa trong lịch trình
+        Tài khoản
+                                                                                                                         Hiển thị cùng hoạt động ngày 02
+                                               06    Nice – Khởi hành                                                    Thay ảnh
+
+                                                    Thêm ngày
+
+
+
+
+       Quản trị nội bộ
+
+
+
+   Sáu ngày của French Riviera                                                                                Hiển thị cho khách
+   Các điểm dừng lấy từ catalogue. Nhân viên thêm hoặc sửa từng ngày theo thứ tự mà                           Tiêu đề, hoạt động chính và ảnh được dùng cho từng mốc trên dòng thời gian sau khi
+   khách sẽ đọc trên trang chi tiết.                                                                          lưu nội dung tour.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                                           20     /   27
+DEFAVICO TRAVEL              GIAO DIỆN QUẢN TRỊ                                                                                                                                     MỤC LỤC      /   21
+
+
+
+
+Cấu hình giá và thư viện ảnh
+Hai thẻ chức năng của cùng một tour được đặt cạnh nhau để duyệt cách nhập giá và quản lý hình ảnh.
+
+
+
+    D      DEFAVICO
+           Trang quản trị
+                                           Quản trị / Tour & lịch trình                                                                                                           QT Quản trị viên
+
+
+
+
+   KINH DOANH                              French Riviera                                                                                                                         Lưu thay đổi
+                                           Tour & lịch trình / Cấu hình giá và hình ảnh
+        Tổng quan
+
+                                              Bảng giá                                                                     Thư viện ảnh
+        Yêu cầu tư vấn
+
+   NỘI DUNG                                   Cách hiển thị giá                                                            Ảnh của tour
+                                              Chọn cách khách xem giá trên website.                                        Ảnh đầu tiên dùng làm ảnh bìa.
+        Tour & lịch trình
+                                                    Báo giá theo yêu cầu
+        Dịch vụ & đối tác                           Hiện nhãn trên thẻ tour và trang chi tiết.
+                                                                                                                                              Kéo thả nhiều ảnh vào đây
+                                                                                                                                                  hoặc chọn ảnh từ thiết bị
+        Cẩm nang                                    Giá tham khảo
+                                                    Nhập mức giá, đơn vị tiền và đơn vị tính.
+   HỆ THỐNG
+                                              Giá tham khảo                          Tiền tệ     Đơn vị
+        Tài khoản
+                                               Nhập số tiền                            VNĐ        / khách
+
+                                                                                                                            Ảnh bìa                             Ảnh trải nghiệm
+
+                                              Khách sẽ thấy
+                                              Báo giá theo yêu cầu
+
+
+
+       Quản trị nội bộ
+
+
+
+   Quy tắc giá                                                                                              Xử lý ảnh
+   Chọn Giá tham khảo để mở các trường nhập giá. Chọn Báo giá theo yêu cầu để website                       Nhận nhiều ảnh kéo thả, đổi kích thước và nén WebP trước khi lưu. Ảnh bìa lên thẻ
+   thay số tiền bằng nhãn tương ứng.                                                                        tour, các ảnh còn lại tạo thư viện trang chi tiết.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                                            21   /   27
+DEFAVICO TRAVEL              GIAO DIỆN QUẢN TRỊ                                                                                                                    MỤC LỤC      /   22
+
+
+
+
+Quản lý dịch vụ và bảng giá thuê xe
+Nhân viên chọn dịch vụ để cập nhật phần giới thiệu hoặc chỉnh bảng giá theo loại xe.
+
+
+
+    D
+           DEFAVICO
+                                           Quản trị / Dịch vụ & đối tác                                                                                          QT Quản trị viên
+           Trang quản trị
+
+
+
+
+   KINH DOANH
+                                           Dịch vụ & đối tác                                                                                                     Thêm dịch vụ
+
+        Tổng quan                          Dịch vụ hỗ trợ       Đối tác
+
+        Yêu cầu tư vấn
+
+                                              Danh mục dịch vụ                05       Thuê xe du lịch VIP                                                     Đang chỉnh sửa
+   NỘI DUNG
+
+
+        Tour & lịch trình                          Hỗ trợ visa                         Mô tả dịch vụ
+                                                   Hồ sơ thị thực
+                                                                                        Thuê xe từ 8 đến 52 chỗ theo hành trình của khách.
+        Dịch vụ & đối tác
+                                                   Miễn thị thực
+                                                   Thủ tục xuất nhập cảnh
+        Cẩm nang                                                                       Bảng giá thuê xe                                                          + Thêm dòng
+
+                                                   Đổi bằng lái quốc tế                 Loại xe                        Đơn vị                Đơn giá
+   HỆ THỐNG
+                                                   Giấy tờ lái xe
+
+        Tài khoản                                                                       Xe 8 chỗ                       Ngày                   Nhập giá
+                                                   Thuê xe du lịch VIP
+                                                   Xe từ 8 đến 52 chỗ
+                                                                                        Xe 52 chỗ                      Ngày                   Nhập giá
+
+                                                   Vé tham quan
+                                                   Vé vào cửa & trải nghiệm            Xóa dịch vụ                                                              Lưu dịch vụ
+
+
+
+
+       Quản trị nội bộ
+
+
+
+   Dịch vụ hỗ trợ                                                                           Bảng giá xe
+   Thêm, xem, sửa hoặc xóa từng dịch vụ. Nội dung đã lưu được dùng cho trang Dịch vụ        Nhập đơn giá và đơn vị tính cho từng loại xe. Các ô giá để trống đến khi Defavico cung
+   hỗ trợ.                                                                                  cấp biểu giá.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                           22   /   27
+DEFAVICO TRAVEL              GIAO DIỆN QUẢN TRỊ                                                                                                                               MỤC LỤC       /   23
+
+
+
+
+Quản lý đối tác và logo
+Hồ sơ đối tác được phân theo lưu trú hoặc vận chuyển để biên tập phần Giới thiệu trên website.
+
+
+
+    D
+           DEFAVICO
+                                           Quản trị / Dịch vụ & đối tác                                                                                                     QT Quản trị viên
+           Trang quản trị
+
+
+
+
+   KINH DOANH
+                                           Dịch vụ & đối tác                                                                                                                 Thêm đối tác
+
+        Tổng quan                          Dịch vụ hỗ trợ       Đối tác
+
+        Yêu cầu tư vấn
+
+                                              Danh sách đối tác                                     02    Hồ sơ đối tác                                                        Bản nháp
+   NỘI DUNG
+
+
+        Tour & lịch trình                          Tìm theo tên đối tác
+                                                                                                          Tên đối tác                                 Nhóm dịch vụ
+
+                                                                                                           Đối tác lưu trú A                           Lưu trú                         ⌄
+        Dịch vụ & đối tác
+                                                     Đối tác lưu trú A
+                                                                                                          Logo đối tác
+                                                     Lưu trú · Dữ liệu mẫu
+        Cẩm nang
+                                                                                                                  Kéo thả tệp logo
+   HỆ THỐNG                                          Đối tác vận chuyển B                                                                                                  Chọn logo
+                                                                                                                  hoặc chọn tệp từ máy tính
+                                                     Vận chuyển · Dữ liệu mẫu
+        Tài khoản
+                                                                                                                  Xem trước trong danh sách đối tác
+                                                    Logo và tên đối tác xuất hiện tại trang Giới thiệu            Đối tác lưu trú A
+                                                    sau khi hồ sơ được công bố.
+                                                                                                          Xóa đối tác                                                        Lưu hồ sơ
+
+
+
+
+       Quản trị nội bộ
+
+
+
+   Danh sách đối tác                                                                                     Logo hiển thị
+   Tìm theo tên, mở hồ sơ để sửa hoặc xóa. Hai bản ghi và biểu tượng trong hình là dữ                    Nhân viên chọn tệp, kiểm tra bản xem trước và lưu đúng logo do đối tác cung cấp.
+   liệu minh họa.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                                       23   /   27
+DEFAVICO TRAVEL              GIAO DIỆN QUẢN TRỊ                                                                                                                                        MỤC LỤC      /   24
+
+
+
+
+Biên tập cẩm nang và nội dung tìm kiếm
+Bài viết có chủ đề, nội dung định dạng và ảnh minh họa. Biên tập viên có thể kiểm tra kết quả hiển thị trước khi đăng.
+
+
+
+    D      DEFAVICO
+           Trang quản trị
+                                           Quản trị / Cẩm nang                                                                                                                       QT Quản trị viên
+
+
+
+
+   KINH DOANH
+                                           Biên tập bài cẩm nang                                                                                         Xem trước        Lưu nháp       Đăng bài
+
+        Tổng quan
+                                              Nội dung bài viết                                                          Bản nháp       Phân loại & SEO
+        Yêu cầu tư vấn
+                                              Tiêu đề bài viết                                                                          Chủ đề
+   NỘI DUNG
+                                                   Một ngày dạo bước ven sông Seine                                                      Trải nghiệm                                          ⌄
+        Tour & lịch trình
+                                                                                                                                        Tiêu đề SEO
+                                                   Đoạn văn ⌄       B I   U             ≡
+        Dịch vụ & đối tác                                                                                                                Một ngày dạo bước ven sông Seine | Defavico
+                                                   Bên bờ sông Seine
+        Cẩm nang                                                                                                                        Mô tả SEO
+                                                   Thả bước bên dòng Seine, ngắm những cây cầu và các dãy nhà ven sông. Từ bờ kè,
+                                                   Paris hiện ra qua từng góc phố.                                                       Gợi ý tản bộ ven sông Seine và khám phá Paris qua
+   HỆ THỐNG                                                                                                                              các cây cầu, bờ kè và những góc phố.
+
+        Tài khoản
+                                                                                                                                          XEM TR Ư Ớ C KẾT QUẢ TÌM KIẾM
+
+                                                                                                                                          Defavico Travel · Cẩm nang
+                                                     Paris · Pháp                                                                         Một ngày dạo bước ven sông Seine
+
+
+                                                    Thư viện ảnh                                                  Chèn ảnh vào bài
+
+
+
+       Quản trị nội bộ
+
+
+
+   Nội dung & hình ảnh                                                                                      Hiển thị công khai
+   Tạo, sửa hoặc xóa bài trong danh sách cẩm nang. Trong trình soạn thảo, định dạng                         Chủ đề dùng để lọc và chọn bài liên quan. Tiêu đề SEO và mô tả SEO được dùng trên
+   chữ, chèn liên kết, tải ảnh hoặc dùng lại ảnh đã có.                                                     trang chi tiết bài viết.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                                               24   /   27
+DEFAVICO TRAVEL              GIAO DIỆN QUẢN TRỊ                                                                                                                                          MỤC LỤC         /   25
+
+
+
+
+Tài khoản nhân viên và phân quyền
+Admin quản lý tài khoản nội bộ và gán một trong ba vai trò. Các tài khoản trong hình phục vụ minh họa.
+
+
+
+    D      DEFAVICO
+           Trang quản trị
+                                           Quản trị / Tài khoản                                                                                                                        QT Quản trị viên
+
+
+
+
+   KINH DOANH
+                                           Tài khoản nhân viên                                                                                                                      Thêm tài khoản
+
+        Tổng quan
+                                              Danh sách nhân viên                                                         03        Chỉnh sửa tài khoản
+        Yêu cầu tư vấn
+                                                                                                                                    Tên hiển thị
+   NỘI DUNG                                         Tìm tên hoặc email                                             Vai trò ⌄
+                                                                                                                                      Tư vấn mẫu
+        Tour & lịch trình                    Nhân viên                                  Vai trò
+                                                                                                                                    Email đăng nhập
+
+        Dịch vụ & đối tác                           Quản trị mẫu
+                                               QT                                        Admin                         Sửa            cskh@example.com
+                                                    admin@example.com
+
+        Cẩm nang                                    Biên tập mẫu                                                                    Vai trò
+                                               BT                                        Quản lý Tour                  Sửa
+                                                    tour@example.com
+                                                                                                                                      Nhân viên CSKH                                                ⌄
+   HỆ THỐNG
+                                                    Tư vấn mẫu
+                                               TV                                        Nhân viên CSKH                Sửa
+                                                    cskh@example.com
+        Tài khoản                                                                                                                     Quyền đề xuất
+                                                                                                                                      Xem yêu cầu tư vấn, cập nhật trạng thái và ghi lại trao đổi
+                                                                                                                                      với khách.
+                                                     Nhân viên đăng nhập bằng tài khoản nội bộ để mở các chức năng theo vai
+                                                     trò.
+                                                                                                                                    Xóa tài khoản                                   Lưu thay đổi
+
+
+
+
+       Quản trị nội bộ
+
+
+
+   Ba vai trò                                                                                              Truy cập nội bộ
+   Theo phân công đề xuất, Admin quản lý hệ thống và tài khoản, Quản lý Tour phụ trách                     Thêm, xem, sửa và xóa tài khoản. Hệ thống kiểm tra quyền khi mở chức năng và khi lưu
+   nội dung, Nhân viên CSKH xử lý yêu cầu tư vấn.                                                          dữ liệu.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                                                    25   /   27
+DEFAVICO TRAVEL              NGHIỆM THU                                                                                                                                      MỤC LỤC      /   26
+
+
+
+
+Đối chiếu chức năng khi nghiệm thu
+Các thao tác mẫu để Defavico và đội phát triển cùng kiểm tra trên website thử nghiệm.
+
+
+  Nhóm chức năng                                   Thao tác và kết quả cần đối chiếu                                                             Màn hình tham chiếu
+
+
+                                                   Mở đủ sáu dòng tour. Lọc kết hợp điểm đến, thời lượng và mức giá. Xóa bộ lọc khi
+  Điều hướng & danh mục                                                                                                                          Trang 04 · Trang 18
+                                                   danh sách rỗng.
+
+
+                                                   Sửa một hoạt động theo ngày, đổi ảnh và xuất bản. Đối chiếu thứ tự ngày, ảnh và nội
+  Chi tiết tour & lịch trình                                                                                                                     Trang 06 · Trang 20
+                                                   dung trên trang khách.
+
+
+                                                   Thử cả hai chế độ. Giá tham khảo hiển thị kèm đơn vị. Tour báo giá riêng hiện cùng
+  Giá tour                                                                                                                                       Trang 04 · Trang 21
+                                                   một nhãn ở thẻ và trang chi tiết.
+
+
+                                                   Gửi biểu mẫu hợp lệ. Kiểm tra một hồ sơ mới, email xác nhận cho khách và email báo
+  Tiếp nhận tư vấn                                                                                                                               Trang 07 · Trang 16
+                                                   cho kinh doanh.
+
+
+                                                   Lọc nhiều cột, ghim cột, đổi trạng thái. Mở lại ghi chú, xuất Excel theo bộ lọc và đối
+  Theo dõi và báo cáo                                                                                                                            Trang 16 · Trang 17
+                                                   chiếu tổng số yêu cầu.
+
+
+                                                   Sửa bảng giá thuê xe và logo đối tác. Kiểm tra nội dung được công bố tại Dịch vụ và
+  Dịch vụ & đối tác                                                                                                                              Trang 22 · Trang 12
+                                                   Giới thiệu.
+
+
+                                                   Đăng bài có ảnh và metadata. Kiểm tra danh mục, bài liên quan và quyền mở chức
+  Bài viết & phân quyền                                                                                                                          Trang 24 · Trang 25
+                                                   năng của mỗi vai trò.
+
+
+
+   Điện thoại và máy tính               Kiểm tra menu, bộ lọc và trường nhập không tràn màn hình. Khách sửa được lỗi email, số khách hoặc dữ liệu bắt buộc trước khi gửi. Nhân viên xem
+   bảng                                 được thông tin của từng yêu cầu.
+
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                                    26    /   27
+DEFAVICO TRAVEL                PHẠM VI KỸ THUẬT                                                                                                                                                                    MỤC LỤC        /   27
+
+
+
+
+Tích hợp và bàn giao
+Các hạng mục đi cùng giao diện trong báo giá giai đoạn 1.
+
+
+Yêu cầu cho đội phát triển
+                                                                                                                                                 Chuyển nội dung ban đầu
+                                                                                                                                                 Gói đề xuất hỗ trợ chuyển và nhập 20 tour/bài viết ban đầu.
+Nền tảng                            Chuyển nội dung từ Wix Studio sang giao diện Angular 21 và .NET 8 Web
+                                                                                                                                                 Defavico cung cấp nội dung được duyệt, giá nếu công khai và
+                                    API. Phần quản trị dùng Angular Material, bảng yêu cầu dùng AG Grid.
+                                                                                                                                                 logo đối tác sử dụng trên website.
+
+Tài khoản nội bộ                    ASP.NET Identity quản lý tài khoản. JWT và refresh token duy trì phiên.
+                                    Máy chủ kiểm tra quyền thao tác của Admin, Quản lý Tour và Nhân viên
+                                    CSKH.                                                                                                        Bàn giao vận hành
+                                                                                                                                                 Kiểm thử luồng tư vấn, giao diện di động và bảo mật cơ bản.
+Ảnh và thư viện                     Khi tải ảnh tour hoặc bài viết, hệ thống đổi kích thước và nén WebP.                                         Triển khai máy chủ chính thức, bàn giao mã nguồn, hướng dẫn
+                                    Phương án lưu trữ trong báo giá là Amazon S3 hoặc Cloudﬂare R2.                                              quản trị và đào tạo nhân viên cập nhật nội dung, xử lý yêu cầu.
+
+
+Email tự động                       Sau khi ghi nhận thành công, gửi xác nhận tới email của khách và thông
+                                    báo yêu cầu mới tới nhân viên kinh doanh.
+                                                                                                                                                 Phạm vi trao đổi cho giai đoạn sau
+                                                                                                                                                 Thanh toán trực tuyến, danh sách hành khách chi tiết
+Tìm kiếm & chia sẻ                  Trang công khai kết xuất phía máy chủ (SSR), có sitemap.xml tự sinh và
+                                                                                                                                                 (manifest), danh sách phân phòng (rooming list) và điều hành
+                                    Open Graph theo tour. Gói đề xuất có dữ liệu cấu trúc JSON-LD.
+                                                                                                                                                 đoàn thực tế.
+
+
+
+
+Tài liệu đối chiếu Báo giá hệ thống website Travel Defavico, giai đoạn 1 (mục I, III và IV). Catalogue European Travel Collection của Defavico Travel cung cấp logo, ảnh hành trình, thông tin tour và liên hệ. Ảnh Lộ Đức theo
+catalogue: Père Igor / Wikimedia Commons, CC BY-SA 3.0, cắt khung.
+
+
+
+Defavico Travel / Thiết kế website · Giai đoạn 1                                                                                                                                                                            27    /   27
+

@@ -1,0 +1,100 @@
+meta:
+  deal: "Defavico Travel — website & tour admin, phase 1"
+  date: "2026-12-05"
+  cloud: "Hetzner Cloud VPS (EU) + Cloudflare (DNS/CDN/R2/Turnstile) + Brevo"
+  regions: "EU (Germany / Finland)"
+  currency: EUR
+  confidence: "REDUCED — Phase-2 steps 02/05 not run; VPS prices from secondary sources (post 15 Jun 2026 Hetzner price change), not the official price list"
+  pricing_sources: "Web search 2026-12-05 (Hetzner docs + reviews, Cloudflare R2 pricing docs, Brevo help center). infracost not used: these providers are not in its catalogue."
+  status: DRAFT
+scenarios:
+  minimum: "Build phase (dev/staging floor)"
+  expected: "Production, expected load (NFR-1)"
+  high: "Production, design ceiling"
+assumptions:
+  - {assumption: "Page views / month", minimum: "~0 (staff only)", expected: "50k", high: "250k", source: "NFR-1 [ASSUMPTION]"}
+  - {assumption: "Leads / week (2 emails each)", minimum: "test only", expected: "100", high: "500", source: "NFR-1, D p.15"}
+  - {assumption: "Media + backups stored", minimum: "2 GB", expected: "10 GB", high: "40 GB", source: "[ASSUMPTION] ~60 tours x 10 WebP images x 3 sizes + 100 articles + 30 days of pg_dump"}
+  - {assumption: "Servers", minimum: "1 small VPS (staging)", expected: "1 VPS 4 vCPU / 8 GB", high: "2 VPS (web / cms+db split)", source: "architecture.md TD-5"}
+line_items:
+  - name: "VPS — Hetzner CX33 (4 vCPU, 8 GB RAM, 80 GB SSD) + IPv4"
+    origin: "architecture"
+    config: "CX33, EU location, Ubuntu, docker compose (Next.js, Strapi, PostgreSQL)"
+    unit: "server"
+    unit_price: 8.99
+    qty: {minimum: 1, expected: 1, high: 2}
+    minimum:
+      unit_price: 5.99
+      config: "CX23 (2 vCPU, 4 GB) staging, €5.49 + €0.50 IPv4"
+    source: "Post 15-Jun-2026 prices via secondary sources: CX33 €8.49 + €0.50 IPv4; CX23 €5.49 + €0.50 (bitdoze.com, findstack.com, docs.hetzner.com price-adjustment page)"
+    unverified: true
+    note: "Confirm on hetzner.com/cloud; CX line availability reported limited — CPX alternative may cost more"
+  - name: "Cloudflare R2 object storage (images + backups)"
+    origin: "architecture"
+    config: "Standard class, 10 GB-month free, egress free"
+    unit: "GB-month"
+    unit_price: 0.015
+    free_qty: 10
+    qty: {minimum: 2, expected: 10, high: 40}
+    source: "developers.cloudflare.com/r2/pricing — $0.015/GB-month, 10 GB free; Class A/B ops within free 1M/10M"
+    unverified: false
+    note: "Price is USD, used 1:1 as EUR (overstates slightly; negligible)"
+  - name: "Cloudflare DNS / CDN / TLS / Turnstile"
+    origin: "architecture"
+    config: "Free plan"
+    unit: "account"
+    unit_price: 0
+    qty: {minimum: 1, expected: 1, high: 1}
+    source: "Cloudflare free plan (cloudflare.com/plans) — not re-verified for Turnstile limits"
+    unverified: true
+  - name: "Brevo transactional email"
+    origin: "architecture"
+    config: "Free plan, 300 emails/day"
+    unit: "plan"
+    unit_price: 0
+    qty: {minimum: 1, expected: 1, high: 1}
+    source: "help.brevo.com — Free plan 300 sends/day; expected ~30/day, high ~140/day"
+    unverified: false
+    note: "Starter plan (~$9/mo) only if the daily cap is hit — see levers"
+  - name: "Error tracking + uptime monitoring"
+    origin: "architecture"
+    config: "Sentry free tier + free uptime monitor"
+    unit: "plan"
+    unit_price: 0
+    qty: {minimum: 1, expected: 1, high: 1}
+    source: "Free tiers — not re-verified"
+    unverified: true
+  - name: "Domain name defavico-travel.com"
+    origin: "assumption A-4"
+    config: "Already owned by Defavico"
+    unit: "domain"
+    unit_price: 0
+    qty: {minimum: 0, expected: 0, high: 0}
+    source: "Customer-owned"
+    exclude_from_total: true
+    note: "Renewal stays with Defavico"
+one_time: []
+drivers:
+  - "The VPS is effectively the whole bill; everything else sits inside free tiers at expected load."
+  - "Scaling to the high scenario = a second VPS, not managed services."
+runner_up:
+  cloud: "AWS / Azure managed (not priced)"
+  headline: "Not priced — Phase-2 Well-Architected step skipped (TD-5)"
+  rows: []
+  note: "Managed DB + app hosting on a hyperscaler would cost several times the VPS; price it only if the customer mandates AWS/Azure."
+reconciliation:
+  - {source: "Discovery estimate (N1)", figure: "€5–15/mo", model: "~€9/mo expected", delta: "within range", why: "Same design"}
+levers:
+  - {lever: "Hetzner automated backups (+% of server price)", saving: "n/a (adds cost)", trade_off: "Extra safety on top of pg_dump → R2; price unverified"}
+  - {lever: "Brevo Starter plan", saving: "n/a (adds ~$9/mo)", trade_off: "Only if >300 emails/day"}
+  - {lever: "Drop staging VPS after go-live", saving: "~€6/mo", trade_off: "Test changes locally only"}
+sensitivities:
+  - "Hetzner price list changes again or CX unavailable → CPX type, cost up (possibly several x per server)."
+  - "Image volume far above 40 GB → R2 still cents per GB."
+  - "Customer mandates AWS/Azure → re-price, cost up materially."
+sources:
+  - {item: "Hetzner price adjustment", source: "https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/", date: "2026-12-05"}
+  - {item: "Hetzner CX prices post-June 2026", source: "https://findstack.com/resources/hetzner-price-increase-2026", date: "2026-12-05"}
+  - {item: "Hetzner CX availability", source: "https://www.bitdoze.com/hetzner-cloud-cost-optimized-plans/", date: "2026-12-05"}
+  - {item: "Cloudflare R2", source: "https://developers.cloudflare.com/r2/pricing", date: "2026-12-05"}
+  - {item: "Brevo free plan", source: "https://help.brevo.com/hc/en-us/articles/208589409", date: "2026-12-05"}
